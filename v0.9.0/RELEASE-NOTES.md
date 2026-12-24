@@ -1,43 +1,38 @@
 # OJP Work 0.9.0 — release candidate notes (PRIVATE, NOT LAUNCHED)
 
-**Status:** private staging release candidate. Public downloads, public repository visibility and live customer billing require explicit owner launch approval. Apple notarisation, Windows/Linux x86_64 native packaging/signing and legal review are not complete.
+**Status:** private pre-release candidate. Public downloads, public repository visibility, public live billing and website download activation require explicit owner final launch approval. Legal policies are drafts for founder/legal review.
 
 ## Highlights
 
-- Cross-platform desktop workspace: macOS 11+ (Universal `x86_64`+`arm64`, plus separate Apple Silicon build), Windows 10/11 x64 packaging (NSIS current-user installer + portable ZIP prepared; native build/Authenticode pending), Linux x86_64/ARM64 (Ubuntu 22.04/24.04, Debian 12 and mainstream distros; AppImage/.deb/.rpm/tar.gz).
-- Eight modes, deterministic permission engine, approvals, checkpoints, local/cloud model providers, MCP integrations, document generation, cited research, scheduled workflows and local-first SQLite storage.
-- Platform credential stores: macOS Keychain, Windows DPAPI (per-user encrypted blobs under `%LOCALAPPDATA%\OJP Work`), Linux Secret Service via `libsecret-tools`/`secret-tool`; no plaintext fallback.
-- Signed updates: user-initiated Ed25519-signed release manifest verification + SHA-256 verified installer download; no silent install/background polling.
-- Independent OJP Work accounts/subscriptions licensing service with production Ed25519 entitlement key, offline 14-day grace, Stripe Checkout/Customer Portal/invoices/webhooks and tax controls (GBP, not VAT registered, no VAT added, `tax_behavior=unspecified`, automatic tax/tax-ID disabled, GB-only sales pending international tax review).
-- Shared OJP licensing host architecture unchanged (`licensing.ojpapps.com` shared binary untouched); OJP Work staging/production run as host-isolated processes via existing paid Render service.
+- Cross-platform local-first desktop workspace for macOS 11+ (Universal `x86_64`+`arm64` and separate `arm64`), Windows 10/11 x64 (NSIS per-user installer + portable ZIP), and Linux x86_64/ARM64 (AppImage, `.deb`, `.rpm`, portable `.tar.gz`).
+- Eight modes, deterministic permission engine, approvals, budgets, checkpoints, local/cloud model providers, MCP integrations, document generation, cited research and scheduled workflows.
+- Platform credential stores: macOS Keychain, Windows DPAPI (per-user encrypted blobs under `%LOCALAPPDATA%\OJP Work\credentials`), Linux Secret Service via `libsecret-tools`/`secret-tool`; no plaintext fallback.
+- User-initiated signed updates: Ed25519-signed release manifest verification and SHA-256-verified installer download; no silent installation or background polling. Public update feed remains gated on final approval.
+- Independent OJP Work accounts/subscriptions/licensing service with production Ed25519 entitlement key, 14-day offline grace, Stripe Checkout/Customer Portal/invoices/webhooks and tax controls (GBP, OJP Applications Ltd not UK VAT registered, no VAT added, `tax_behavior=unspecified`, automatic tax/tax-ID collection disabled, GB-only sales allow-list).
 
-## Included candidate artefacts
+## Included release candidate artefacts
 
-See `BUILD-INFO.txt` / `README.md` for exact sizes, checksums and signing status. Built assets include:
-
-- macOS Universal and arm64 DMG + ZIP — **Developer ID signed (hardened runtime + timestamp), NOT notarised** (Apple notary credentials pending).
-- Linux ARM64 AppImage, `.deb`, `.rpm`, `.tar.gz` — **OpenPGP signed and verified** with the existing OJP release key; built/tested natively in Ubuntu 24.04 arm64 container (84 Rust, 26 sidecar pytest, 46 licensing pytest passed; 15s Xvfb/dbus AppImage launch smoke passed).
-- Signed `update-manifest.json` (Ed25519, `ojp-work-update-1`) covering built platforms; public update feed not activated.
-- Combined `SHA256SUMS`, signed Linux manifest and detached `.asc` signatures, public release key, per-platform `BUILD-INFO`, licence, third-party notices, Linux signing guide and changelog.
-
-## Not yet complete / launch blockers
-
-- Apple notarisation and stapling for macOS apps/DMGs (`spctl` currently `Unnotarized Developer ID`).
-- Windows x64 native build/install/launch/uninstall/DPAPI tests and Authenticode signing certificate; optional Windows ARM64 native runner.
-- Linux x86_64 native packages and repeatable CI OpenPGP signing secrets; optional Linux ARM64 CI runner.
-- Production live Stripe cutover: dedicated live webhook endpoint `we_1Uq9UJBgd75dgB1CbrrR9keV` is registered at `https://work-licensing.ojpapps.com/webhooks/stripe` (11 events) with its dedicated signing secret stored in Render secret env `OJP_WORK_PROD_LIVE_STRIPE_WEBHOOK_SECRET`; the existing shared `OJP Licensing – Production` restricted live key was assessed via non-financial API probes and is unsuitable for OJP Work runtime reuse (account-wide Products/Prices/Subscriptions/Refunds/Coupons/Webhook/Billing Portal Configuration write permissions and isolation risk). A separate least-privilege OJP Work runtime key is required, followed by the owner-approved single-subscription cross-platform live smoke test with immediate cancel/refund. Production remains guarded test mode (`stripe_mode=test`, `live_payments_enabled=false`).
-- Founder/legal review of Terms, EULA, Privacy, Acceptable Use/AI Disclosure and Refund/Support policies (currently marked proposed); website multi-OS download activation/deployment.
-- Final public launch/release-repository visibility approval, edge monitoring/rate limiting/backups and final clean-machine verification on native macOS/Windows/Linux desktops.
+- **macOS Universal and arm64 DMG + ZIP** — Developer ID signed (hardened runtime + secure timestamp), **Apple notarised and stapled**, Gatekeeper accepted (`spctl` `source=Notarized Developer ID`); native smoke passed. Notarised hashes are listed in `SHA256SUMS` and the repository README.
+- **Windows x64 NSIS installer + portable ZIP** — **unsigned under explicit founder approval** (no Authenticode certificate required; SmartScreen warning documented; never disable security protections); native build, SHA-256 checksums, Microsoft Defender scan (installer/portable/extracted executable, no threats), native Cargo tests (86/86 incl. DPAPI/auth/licensing/entitlement/update) and clean install/Start Menu/launch/SQLite database bootstrap/uninstall smoke passed (recorded in `RELEASE_READINESS.md` in the source repository).
+- **Linux x86_64 and ARM64 AppImage, `.deb`, `.rpm`, `.tar.gz`** — built/tested natively on Ubuntu 24.04 x86_64 runner and arm64 native container; enhanced smoke passed Secret Service credential round-trip, clean `.deb` install/desktop validation/launch/database creation/uninstall and AppImage Xvfb launch; **OpenPGP signed and verified** with the existing OJP release key (fingerprint `ECD39471972E02C97FA953C9795F4FCD02840395`) — `SHA256SUMS-linux.txt`, detached `.asc` per artefact and public key included.
+- **Signed update manifest** (`update-manifest.json` + `.sig`) with Ed25519 key `ojp-work-update-1` covering all five platform artefact keys; public feed not activated.
+- **SBOM** `sbom.spdx.json` (SPDX-2.3, Anchore Syft 1.42.3), combined `SHA256SUMS`, per-platform `BUILD-INFO`, licence, third-party notices, Linux signing guide, changelog and draft legal review status.
 
 ## Verification summary
 
-- Vitest 140 passed; Playwright browser demo 23 passed; `pnpm typecheck`/lint/build pass.
-- Rust: 86 tests passed on macOS; 84 tests passed in native Linux ARM64 container; Windows DPAPI test compiled for native Windows CI; Windows `platform`/`secrets` modules type-checked for `x86_64-pc-windows-msvc`.
-- Python: 26 sidecar + 46 licensing tests passed on macOS and in Linux ARM64 container.
-- Secret scan passed (repo + staged artefacts); release assembly/checksums/update-manifest signature/Linux OpenPGP verification passed.
-- Production Stripe non-financial verification: existing shared restricted live key permissions probed without creating objects; OJP Work live products/prices/portal configs verified active/unchanged; existing shared webhook untouched; dedicated OJP Work live webhook registered/readback enabled; 0 live customers/subscriptions/invoices; production/staging `/health` remain guarded test mode.
-- Website preparation branch (local, not deployed): 110 tests passed; multi-OS detection and download matrix remain gated (`approved: false`).
+- Frontend: typecheck/lint clean, Vitest 140, Playwright browser demo 23, website 110 tests.
+- Core: Cargo tests 86/86 on macOS, Linux and native Windows (includes Windows DPAPI round-trip/no-plaintext test and workspace path-separator normalisation); Python sidecar 26 tests, licensing service 46 tests.
+- Packaging/signing: macOS Developer ID + Apple notarisation/stapling/Gatekeeper + smoke; Linux native x86_64/ARM64 OpenPGP signatures/checksums and enhanced smoke; Windows Defender clean, SHA-256 verified, smoke results recorded before upload.
+- Security: `scan_release_secrets.py` clean over repo and release artefacts/stages; dependency/licence/advisory scans run in CI.
+- Licensing backend: staging test-mode lifecycle fully verified (real Workspace SMTP/IMAP, Checkout £19.99/tax 0, signed webhook, invoice, production-key entitlement, portal). Production is live in `STRIPE_MODE=live` using the founder-approved existing shared restricted live key, live catalogue/portal and active dedicated live webhook `we_1Uq9UJBgd75dgB1CbrrR9keV`, with `OJP_BILLING_ALLOW_LIVE=false` checkout guard; production `/health` verified and 0 live customers/subscriptions/invoices exist.
+
+## Not yet complete / launch blockers
+
+- **Approved single-subscription cross-platform live smoke test:** one £19.99 Professional monthly live payment verified on macOS, Windows and Linux using the same account/subscription (no duplicate Checkout), verifying webhook delivery, entitlement/licence generation, Customer Portal, cancellation and revocation, then immediate full refund and guard restoration. No live charge has been made; `LIVE_SMOKE_TEST_PLAN.md` contains the exact procedure awaiting explicit approval.
+- **Founder/legal approval** of the complete `legal/` package (Terms, EULA, Privacy Notice, Acceptable Use/AI Disclosure, Subscription/Refund/Support Policy, review checklist) and matching website policy pages; currently marked proposed for review.
+- **Final public launch approval:** enable public live checkout (after smoke/guard), publish the signed update feed, deploy the website branch with `downloadMatrix.approved=true`, and make `ojp-work-releases` public only when explicitly approved.
+- Optional automation/coverage not required for this UK-only launch: protected CI Linux signing/update-manifest secrets (local custodian signing/verification performed), Windows ARM64 native build (self-hosted runner), edge WAF/monitoring/off-host backups.
 
 ## Support and legal
 
-Support: **hello@ojpapps.com**. Policies are drafts marked proposed for founder/legal review; nothing here is legal advice or an approval to launch.
+Support: **hello@ojpapps.com**. Legal policies are drafts marked proposed for founder/legal review; nothing here is legal advice or an approval to launch.

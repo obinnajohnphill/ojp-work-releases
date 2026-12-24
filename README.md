@@ -2,7 +2,7 @@
 
 Distribution repository for OJP Work 0.9.0 by OJP Applications Ltd.
 
-**Status: private pre-release candidate (24 December 2026). Public visibility, public download activation and live customer billing require explicit owner launch approval. Do not publish or announce this repository as a public release yet.**
+**Status: private pre-release candidate (24 December 2026). Public visibility, public download activation and public live customer billing require explicit owner launch approval. Do not publish or announce this repository as a public release yet.**
 
 ## v0.9.0 release candidate assets
 
@@ -10,24 +10,31 @@ All files are under [`v0.9.0/`](v0.9.0/). The candidate includes:
 
 | Platform | Artifact | Format | Size | SHA-256 | Signing status |
 | --- | --- | --- | ---: | --- | --- |
-| macOS Universal | `OJP-Work-0.9.0-macos-universal.dmg` | DMG (`x86_64` + `arm64`) | 23,611,581 bytes | `5b86760a928654e71fd4b48455199c7fcec79905fc8d10e25949d601a272d12a` | Developer ID signed, hardened runtime, timestamp; **not notarised** |
-| macOS Universal | `OJP-Work-0.9.0-macos-universal.zip` | ZIP application archive | 22,048,681 bytes | `d1c485af31bbf195ed07b7fcb66a7f086bed814d3a577ee5a535f3def696b585` | Same signed app bundle; **not notarised** |
-| macOS Apple Silicon | `OJP-Work-0.9.0-macos-arm64.dmg` | DMG (`arm64`) | 13,135,776 bytes | `f119814fb3fc705408ea93a9b3ce72924cb3e0a8f6e37b7eedf224a791b30224` | Developer ID signed, hardened runtime, timestamp; **not notarised** |
-| macOS Apple Silicon | `OJP-Work-0.9.0-macos-arm64.zip` | ZIP application archive | 11,520,635 bytes | `33e83b578671b73f9edb01cceec61801989fbdb835e54cc6a4cea0e848a4e827` | Same signed app bundle; **not notarised** |
+| macOS Universal | `OJP-Work-0.9.0-macos-universal.dmg` | DMG (`x86_64` + `arm64`) | 23,613,292 bytes | `eb334581100d2b7678e38cbfc2573dfc3f7cb5d3ced2295e2ed7a31304f6a351` | Developer ID signed (hardened runtime + timestamp), Apple notarised and stapled, Gatekeeper accepted |
+| macOS Universal | `OJP-Work-0.9.0-macos-universal.zip` | ZIP application archive | 22,050,314 bytes | `6769b988e6ad8365645578dc6999d16d2c9e2685c7f82d565097d92a875be6fb` | Same notarised/stapled app bundle |
+| macOS Apple Silicon | `OJP-Work-0.9.0-macos-arm64.dmg` | DMG (`arm64`) | 13,137,466 bytes | `1d55dae10091c834abbc7b769a7de3c7469fcbfa1037545ac719106efa5f6993` | Developer ID signed (hardened runtime + timestamp), Apple notarised and stapled, Gatekeeper accepted |
+| macOS Apple Silicon | `OJP-Work-0.9.0-macos-arm64.zip` | ZIP application archive | 11,522,248 bytes | `5ec2e8c725c9e4144d361b36d9b65dff1f61d1a3cc15cc88551dc9ac0776110e` | Same notarised/stapled app bundle |
+| Windows x64 | `OJP-Work-0.9.0-windows-x64-setup.exe` | NSIS installer (current user) | 9,529,808 bytes | `97d5f125bb228c216fcfbc67a8bd192575d1022a49df5c1e81809a2099de3167` | **Unsigned (founder-approved public distribution; no Authenticode certificate)**; SHA-256 and Microsoft Defender scan verified; SmartScreen may warn — never disable Windows security protections |
+| Windows x64 | `OJP-Work-0.9.0-windows-x64-portable.zip` | Portable ZIP | 10,352,551 bytes | `b2522d18dd2f9ca49deb5ca3c642393a54f6ca78054869b3a261374c9373628a` | **Unsigned (founder-approved)**; SHA-256 and Microsoft Defender scan verified |
+| Linux x86_64 | `OJP-Work-0.9.0-linux-x86_64.AppImage` | AppImage | 89,508,344 bytes | `631195134b733e28d6763c3839341a9a81dd3a7a7f9f9f36c06c645e5284d1f2` | OpenPGP signed/verified with OJP release key (`.asc`) |
+| Linux x86_64 | `OJP-Work-0.9.0-linux-x86_64.deb` | Debian/Ubuntu package | 11,034,614 bytes | `195d8a9838ef72dceba47dd8e8e12f9c603052f738aa7c4b2188ef6c0d66276e` | OpenPGP signed/verified (`.asc`) |
+| Linux x86_64 | `OJP-Work-0.9.0-linux-x86_64.rpm` | RPM package | 11,039,452 bytes | `861db0171ea2e1cdde024098b34be21dd4c649615b8ca9c585dd2cd24272f511` | OpenPGP signed/verified (`.asc`) |
+| Linux x86_64 | `OJP-Work-0.9.0-linux-x86_64.tar.gz` | Portable archive | 10,787,187 bytes | `3236f88548e7f0230862980b6ac07fd2361454e7a44c34aec47d549135a2f9fc` | OpenPGP signed/verified (`.asc`) |
 | Linux ARM64 | `OJP-Work-0.9.0-linux-arm64.AppImage` | AppImage | 87,341,576 bytes | `7926de934721acd141419795c4fb542981ed6f5be1557ac2ba166c445ce3ee11` | OpenPGP signed/verified (`.asc`) |
 | Linux ARM64 | `OJP-Work-0.9.0-linux-arm64.deb` | Debian/Ubuntu package | 10,877,646 bytes | `0b80681cb9c552575feb2c0b78f2fd5142c083ca63402b86161d117a2a213f48` | OpenPGP signed/verified (`.asc`) |
 | Linux ARM64 | `OJP-Work-0.9.0-linux-arm64.rpm` | RPM package | 10,883,122 bytes | `2af4fe82fe65545cb4901c73d365543cce3b397fef6a4fa84884d2650fa60c53` | OpenPGP signed/verified (`.asc`) |
 | Linux ARM64 | `OJP-Work-0.9.0-linux-arm64.tar.gz` | Portable archive | 10,587,322 bytes | `880e6abdb1f3fbdc953e60a061a535ab8910676adb885ed96e8376bd64fb6663` | OpenPGP signed/verified (`.asc`) |
 
-**Not yet in this asset set:** Windows x64 installer/portable package (native Windows runner + Authenticode certificate pending; build script/CI prepared), Linux x86_64 packages (native x86_64 runner pending), dedicated Intel-only macOS package (covered by the Universal build), Apple notarisation tickets, live Stripe billing. Unsupported/unsigned builds must not be represented as signed.
+**Not produced / not supported:** dedicated Intel-only macOS package (covered by the Universal build; `lipo` confirms `x86_64 arm64`), Windows ARM64 native build (support where a native ARM64 runner is available; optional self-hosted job not executed). No Windows Authenticode signature is claimed or required under the founder-approved unsigned distribution policy.
 
 ## Metadata and verification files
 
 - `BUILD-INFO.txt` / `BUILD-INFO-<label>.json|txt` — per-platform build, signing, notarisation and embedded-key record.
-- `SHA256SUMS` — combined SHA-256 checksums for all 8 artefacts.
-- `SHA256SUMS-linux.txt` + `.asc` — OpenPGP-signed Linux checksum manifest (also detached `.asc` per Linux artefact), verified with the pinned OJP release key (`ojp-release-signing-key.asc`, fingerprint `ECD39471972E02C97FA953C9795F4FCD02840395`). See `LINUX-SIGNING.md`.
-- `update-manifest.json` + `.sig` — Ed25519-signed update manifest (`ojp-work-update-1`, public key embedded in the desktop builds) for the built platforms; public feed/update activation is pending launch approval.
-- `CHANGELOG.md`, `LICENSE.md`, `THIRD_PARTY_NOTICES.md`, `README-<label>.txt`.
+- `SHA256SUMS` — combined SHA-256 checksums for all release artefacts.
+- `SHA256SUMS-linux.txt` + `.asc` — combined OpenPGP-signed Linux checksum manifest covering both x86_64 and ARM64 (also detached `.asc` per Linux artefact), verified with the pinned OJP release key (`ojp-release-signing-key.asc`, fingerprint `ECD39471972E02C97FA953C9795F4FCD02840395`). See `LINUX-SIGNING.md`.
+- `update-manifest.json` + `.sig` — combined Ed25519-signed update manifest (`ojp-work-update-1`, public key embedded in desktop builds) covering macOS arm64/Universal, Windows x64 and Linux x86_64/ARM64 DMG/installer/AppImage artefacts; public feed/update activation remains gated on final launch approval.
+- `sbom.spdx.json` — SPDX-2.3 SBOM generated by Anchore Syft 1.42.3 for the source release.
+- `CHANGELOG.md`, `LICENSE.md`, `THIRD_PARTY_NOTICES.md`, `README-<label>.txt`, `LEGAL_REVIEW_STATUS.md`, `RELEASE-NOTES.md`.
 
 ### Verify checksums and signatures
 
@@ -37,20 +44,21 @@ shasum -a 256 -c SHA256SUMS            # macOS
 sha256sum -c SHA256SUMS-linux.txt      # Linux
 gpg --import ojp-release-signing-key.asc
 gpg --verify SHA256SUMS-linux.txt.asc SHA256SUMS-linux.txt
+gpg --verify OJP-Work-0.9.0-linux-x86_64.AppImage.asc OJP-Work-0.9.0-linux-x86_64.AppImage
 gpg --verify OJP-Work-0.9.0-linux-arm64.AppImage.asc OJP-Work-0.9.0-linux-arm64.AppImage
 ```
 
-Check the public-key fingerprint matches `ECD3 9471 972E 02C9 7FA9  53C9 795F 4FCD 0284 0395` before trusting it. On the source repository, `python3 scripts/verify_release.py v0.9.0 --verify-gpg` also verifies update-manifest signature and all checksum coverage.
+On Windows PowerShell, compare `Get-FileHash -Algorithm SHA256` for the downloaded installer/portable ZIP against `SHA256SUMS`; verify `BUILD-INFO-windows-x64.json` records the founder-approved unsigned status and do not expect an Authenticode signature. Check the public-key fingerprint matches `ECD3 9471 972E 02C9 7FA9  53C9 795F 4FCD 0284 0395` before trusting it. On the source repository, `python3 scripts/verify_release.py v0.9.0 --require-update-manifest --verify-gpg` verifies checksum coverage, the signed update manifest and all Linux OpenPGP signatures.
 
 ## Important caveats
 
-- **macOS notarisation pending Apple credentials.** Both Universal and arm64 apps/DMGs are Developer ID signed with hardened runtime and timestamp (`codesign --verify` passed; Universal `lipo -info` = `x86_64 arm64`), but `spctl` reports `Unnotarized Developer ID`. Gatekeeper may warn/block on other Macs until notarised and stapled.
-- **Windows and Linux x86_64 native verification pending.** Packaging/CI/smoke scripts are prepared; Windows x64 will be unsigned unless an authorised Authenticode certificate is supplied. Linux x86_64 will require native build and OJP OpenPGP signing via protected CI secrets.
-- **Linux ARM64 candidate verified natively** in an Ubuntu 24.04 arm64 container: 84 Rust tests, 26 sidecar pytest, 46 licensing pytest passed; AppImage launched headlessly for 15s under Xvfb/dbus; OpenPGP signatures verified.
-- **Live customer billing is not enabled by these artefacts.** Production licensing runs guarded Stripe test mode (`stripe_mode=test`, `live_payments_enabled=false`). The live Stripe catalogue and dedicated portal exist; dedicated live webhook endpoint `we_1Uq9UJBgd75dgB1CbrrR9keV` at `https://work-licensing.ojpapps.com/webhooks/stripe` is registered with 11 OJP Work events and its dedicated signing secret stored in Render secret env `OJP_WORK_PROD_LIVE_STRIPE_WEBHOOK_SECRET` (not active while test mode continues). Existing shared restricted live key was assessed as unsuitable for OJP Work runtime reuse (excessive account-wide write permissions/isolation); a separate least-privilege runtime key, approved live smoke test (`LIVE_SMOKE_TEST_PLAN.md`), legal review and final launch approval are required.
-- **Legal policies are drafts.** Proposed terms/EULA/privacy/refund/support documents and the website pages are pending founder/legal review; not legally approved.
+- **macOS:** both Universal and arm64 apps/DMGs are Developer ID signed (hardened runtime + timestamp), Apple notarised, stapled and Gatekeeper accepted (`spctl` = `accepted`, `source=Notarized Developer ID`); native smoke tests passed. No new Apple credentials were created for this release.
+- **Windows:** builds are unsigned under explicit founder approval; native Windows x64 build, Defender scan, SHA-256 checksums, DPAPI/auth/licensing/entitlement/update tests and clean install/launch/uninstall smoke are recorded in `RELEASE_READINESS.md` in the source repository. SmartScreen may warn; install only from the official OJP release repository, verify the published SHA-256 checksum, and never disable Windows security protections.
+- **Linux:** native x86_64 and ARM64 builds passed Rust/Python tests and enhanced smoke (checksums, Secret Service credential round-trip, `.deb` install/desktop entry/icon/launch/database creation/uninstall, AppImage Xvfb launch); signed/verified with the existing OJP release key and custodian keychain passphrase. CI signing secrets are not configured; local signing is verified.
+- **Live customer billing is guarded.** Production licensing runs `STRIPE_MODE=live` with the founder-approved existing shared restricted live Stripe key, live catalogue/portal and active dedicated live webhook `we_1Uq9UJBgd75dgB1CbrrR9keV`, but `OJP_BILLING_ALLOW_LIVE=false` keeps checkout disabled (`live_payments_enabled=false`, `checkout_available=false`). No live charge, customer, subscription or invoice exists. The approved single-subscription cross-platform live smoke test (`LIVE_SMOKE_TEST_PLAN.md`), founder legal approval and explicit final public launch approval remain outstanding.
+- **Legal policies are drafts.** The complete consolidated package (`legal/` in the source repo) and website policy pages are marked proposed for founder/legal review; not legally approved. Support contact: `hello@ojpapps.com`.
 - **Browser demo is simulated** and not shipped as the desktop app. OJP Model v0.3.0-RC3 is experimental, macOS Apple Silicon only; Windows/Linux use local GGUF runners or configured cloud providers; no model weights bundled.
-- **Visibility:** repository and release remain private; changing visibility, publishing downloads or announcing launch requires owner approval. Never commit API keys, Stripe secrets, signing keys or customer data here.
+- **Visibility:** repository and release remain private; changing visibility, publishing downloads, deploying the website multi-OS download branch (`downloadMatrix.approved=true`), or announcing launch requires explicit owner approval. Never commit API keys, Stripe secrets, signing keys or customer data here.
 
 ## Screenshots
 

@@ -11,4 +11,4 @@ Verification:
   shasum -a 256 -c SHA256SUMS
 
 Signing status: Developer ID signed (hardened runtime) (secure timestamp)
-Notarisation status: not notarised
+Notarisation status: notarised by Apple and stapled (app and DMG)
