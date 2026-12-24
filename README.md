@@ -56,7 +56,7 @@ shasum -a 256 -c SHA256SUMS
 ### Important caveats
 
 - The 0.9.0 build is **ad-hoc signed only** and is **not notarised**. Gatekeeper will warn or block it on other Macs until signed and notarised with production Apple Developer credentials.
-- **Live Stripe billing is not enabled.** Subscriptions are verified offline with Ed25519 tokens; the licensing service and checkout flow are tested in simulated/test modes only.
+- **Live Stripe billing is not enabled.** Subscriptions are verified offline with Ed25519 tokens; the licensing service and checkout flow have been verified in simulated/test modes (including a complete Stripe test-mode lifecycle). Live catalogue creation, production deployment and production SMTP delivery remain pending owner approval.
 - macOS 11+ on Apple Silicon is the validated target.
 - The browser demo discussed in the documentation is simulated and is not shipped as the desktop app.
 - OJP Model v0.3.0-RC3 support is experimental. No model weights are included.
