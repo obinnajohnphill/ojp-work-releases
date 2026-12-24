@@ -6,17 +6,35 @@ Distribution repository for OJP Work by OJP Applications Ltd.
 
 ## Screenshots
 
-Browser-demo screenshots of OJP Work 0.9.0 are in [`screenshots/`](screenshots/):
+Browser-demo screenshots of OJP Work 0.9.0. Screenshots are from the labelled browser demo backend: responses, tasks, documents, licences and billing data are simulated locally.
 
-- [workspace-chat.png](screenshots/workspace-chat.png) — workspace, activity timeline and approval card
-- [account.png](screenshots/account.png) — account, subscription summary and billing history
-- [automations.png](screenshots/automations.png) — persistent workflows and templates
-- [models.png](screenshots/models.png) — providers and OJP Model RC3 verification
-- [permissions.png](screenshots/permissions.png) — deterministic tool permission matrix
-- [documents.png](screenshots/documents.png) — generated local artefacts
-- [modes.png](screenshots/modes.png) — agent mode menu
+### Workspace, activity timeline and approval card
 
-Screenshots are from the labelled browser demo backend: responses, tasks, documents, licences and billing data are simulated locally.
+![Workspace chat screenshot](screenshots/workspace-chat.png)
+
+### Account, subscription summary and billing history
+
+![Account screenshot](screenshots/account.png)
+
+### Persistent workflows and templates
+
+![Automations screenshot](screenshots/automations.png)
+
+### Providers and OJP Model RC3 verification
+
+![Models screenshot](screenshots/models.png)
+
+### Deterministic tool permission matrix
+
+![Permissions screenshot](screenshots/permissions.png)
+
+### Generated local artefacts
+
+![Documents screenshot](screenshots/documents.png)
+
+### Agent mode menu
+
+![Modes screenshot](screenshots/modes.png)
 
 ## v0.9.0 — macOS release candidate
 
