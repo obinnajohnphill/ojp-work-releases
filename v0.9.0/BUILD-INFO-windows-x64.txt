@@ -2,7 +2,7 @@ Product: OJP Work 0.9.0
 Platform: Windows (x64)
 Signing: unsigned (founder-approved for public distribution; no Authenticode certificate)
 Notarisation: not applicable
-Built at: 2026-12-24T15:35:56Z
+Built at: 2026-12-24T17:51:54Z
 Licensing service (production): https://work-licensing.ojpapps.com
 Licence public key: ojp-work-prod-1 (production key embedded)
 Update manifest: https://ojpapps.com/ojp-work/updates/stable.json (Ed25519 public key embedded)

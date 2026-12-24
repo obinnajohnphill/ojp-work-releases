@@ -3,8 +3,7 @@ Platform: macOS (universal)
 Signing: Developer ID signed (hardened runtime) (secure timestamp) — Developer ID Application: Obinna Johnphill (PXB5V7FW3K)
 Notarisation: notarised by Apple and stapled (app and DMG)
 Hardened runtime: yes
-Notarisation verification: stapler validate + Gatekeeper accepted, source=Notarized Developer ID (app and DMG)
-Built at: 2026-12-24T10:28:43Z
+Built at: 2026-12-24T17:45:17Z
 Licensing service (production): https://work-licensing.ojpapps.com
 Licence public key: ojp-work-prod-1 (production key embedded)
 Update manifest: https://ojpapps.com/ojp-work/updates/stable.json (Ed25519 public key embedded)

@@ -3,7 +3,7 @@ Platform: Linux (x86_64)
 Bundles: appimage, deb, rpm (plus portable tar.gz)
 Signing: OpenPGP signed with OJP Applications Ltd release key (SHA256SUMS-linux.txt + detached .asc)
 Notarisation: not applicable
-Built at: 2026-12-24T15:05:22Z
+Built at: 2026-12-24T17:46:31Z
 Licensing service (production): https://work-licensing.ojpapps.com
 Licence public key: ojp-work-prod-1 (production key embedded)
 Update manifest: https://ojpapps.com/ojp-work/updates/stable.json (Ed25519 public key embedded)

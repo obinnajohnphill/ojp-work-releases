@@ -105,7 +105,7 @@ and artefact names, for example `OJP-IDE-1.2.3-x86_64.AppImage`.
 
 ### GitHub Actions configuration
 
-Environment: `linux-release-signing` (restricted to `main` and `v*` tags).
+Environment: `linux-release-signing` (created 24 Dec 2026; restricted to `main` branch and `v*` tags). The release workflow `linux`/`linux-arm64` jobs and manual `linux-package` CI job use this environment; `publish` uses protected `commercial-release` with the same signing secrets plus update signing key and release token.
 
 | Secret | Contents |
 | --- | --- |

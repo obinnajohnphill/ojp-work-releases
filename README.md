@@ -2,45 +2,45 @@
 
 Distribution repository for OJP Work 0.9.0 by OJP Applications Ltd.
 
-**Status: private pre-release candidate (24 December 2026). Public visibility, public download activation and public live customer billing require explicit owner launch approval. Do not publish or announce this repository as a public release yet.**
+**Status: private pre-release candidate (24 December 2026; rebuilt from source commit f59cd30). Public visibility, public download activation and public live customer billing require explicit owner launch approval. Do not publish or announce this repository as a public release yet.**
 
 ## v0.9.0 release candidate assets
 
-All files are under [`v0.9.0/`](v0.9.0/). The candidate includes:
+All files are under [`v0.9.0/`](v0.9.0/). The verified rebuilt candidate (14 release artefacts) includes:
 
-| Platform | Artifact | Format | Size | SHA-256 | Signing status |
-| --- | --- | --- | ---: | --- | --- |
-| macOS Universal | `OJP-Work-0.9.0-macos-universal.dmg` | DMG (`x86_64` + `arm64`) | 23,613,292 bytes | `eb334581100d2b7678e38cbfc2573dfc3f7cb5d3ced2295e2ed7a31304f6a351` | Developer ID signed (hardened runtime + timestamp), Apple notarised and stapled, Gatekeeper accepted |
-| macOS Universal | `OJP-Work-0.9.0-macos-universal.zip` | ZIP application archive | 22,050,314 bytes | `6769b988e6ad8365645578dc6999d16d2c9e2685c7f82d565097d92a875be6fb` | Same notarised/stapled app bundle |
-| macOS Apple Silicon | `OJP-Work-0.9.0-macos-arm64.dmg` | DMG (`arm64`) | 13,137,466 bytes | `1d55dae10091c834abbc7b769a7de3c7469fcbfa1037545ac719106efa5f6993` | Developer ID signed (hardened runtime + timestamp), Apple notarised and stapled, Gatekeeper accepted |
-| macOS Apple Silicon | `OJP-Work-0.9.0-macos-arm64.zip` | ZIP application archive | 11,522,248 bytes | `5ec2e8c725c9e4144d361b36d9b65dff1f61d1a3cc15cc88551dc9ac0776110e` | Same notarised/stapled app bundle |
-| Windows x64 | `OJP-Work-0.9.0-windows-x64-setup.exe` | NSIS installer (current user) | 9,529,808 bytes | `97d5f125bb228c216fcfbc67a8bd192575d1022a49df5c1e81809a2099de3167` | **Unsigned (founder-approved public distribution; no Authenticode certificate)**; SHA-256 and Microsoft Defender scan verified; SmartScreen may warn — never disable Windows security protections |
-| Windows x64 | `OJP-Work-0.9.0-windows-x64-portable.zip` | Portable ZIP | 10,352,551 bytes | `b2522d18dd2f9ca49deb5ca3c642393a54f6ca78054869b3a261374c9373628a` | **Unsigned (founder-approved)**; SHA-256 and Microsoft Defender scan verified |
-| Linux x86_64 | `OJP-Work-0.9.0-linux-x86_64.AppImage` | AppImage | 89,508,344 bytes | `631195134b733e28d6763c3839341a9a81dd3a7a7f9f9f36c06c645e5284d1f2` | OpenPGP signed/verified with OJP release key (`.asc`) |
-| Linux x86_64 | `OJP-Work-0.9.0-linux-x86_64.deb` | Debian/Ubuntu package | 11,034,614 bytes | `195d8a9838ef72dceba47dd8e8e12f9c603052f738aa7c4b2188ef6c0d66276e` | OpenPGP signed/verified (`.asc`) |
-| Linux x86_64 | `OJP-Work-0.9.0-linux-x86_64.rpm` | RPM package | 11,039,452 bytes | `861db0171ea2e1cdde024098b34be21dd4c649615b8ca9c585dd2cd24272f511` | OpenPGP signed/verified (`.asc`) |
-| Linux x86_64 | `OJP-Work-0.9.0-linux-x86_64.tar.gz` | Portable archive | 10,787,187 bytes | `3236f88548e7f0230862980b6ac07fd2361454e7a44c34aec47d549135a2f9fc` | OpenPGP signed/verified (`.asc`) |
-| Linux ARM64 | `OJP-Work-0.9.0-linux-arm64.AppImage` | AppImage | 87,341,576 bytes | `7926de934721acd141419795c4fb542981ed6f5be1557ac2ba166c445ce3ee11` | OpenPGP signed/verified (`.asc`) |
-| Linux ARM64 | `OJP-Work-0.9.0-linux-arm64.deb` | Debian/Ubuntu package | 10,877,646 bytes | `0b80681cb9c552575feb2c0b78f2fd5142c083ca63402b86161d117a2a213f48` | OpenPGP signed/verified (`.asc`) |
-| Linux ARM64 | `OJP-Work-0.9.0-linux-arm64.rpm` | RPM package | 10,883,122 bytes | `2af4fe82fe65545cb4901c73d365543cce3b397fef6a4fa84884d2650fa60c53` | OpenPGP signed/verified (`.asc`) |
-| Linux ARM64 | `OJP-Work-0.9.0-linux-arm64.tar.gz` | Portable archive | 10,587,322 bytes | `880e6abdb1f3fbdc953e60a061a535ab8910676adb885ed96e8376bd64fb6663` | OpenPGP signed/verified (`.asc`) |
+| Artifact | File | Size | SHA-256 | Signing status |
+| --- | --- | ---: | --- | --- |
+| Linux ARM64 AppImage | `OJP-Work-0.9.0-linux-arm64.AppImage` | 87,357,960 bytes | `131cc4556ccd1333625f8f13f1b3d413ca5f30fa03d2f9edc260bf6c8561013c` | OpenPGP signed/verified with OJP release key (`.asc`) |
+| Linux ARM64 Debian/Ubuntu package | `OJP-Work-0.9.0-linux-arm64.deb` | 10,883,648 bytes | `cc8fb2c729d226bade2c086a5456d69ec3e282bee88b1c30e477f1613f842eb1` | OpenPGP signed/verified with OJP release key (`.asc`) |
+| Linux ARM64 RPM package | `OJP-Work-0.9.0-linux-arm64.rpm` | 10,889,107 bytes | `1473d786db51b7738fcf27b4ebd892a3ac3257f32b8eef5c702596dd4f4b3d81` | OpenPGP signed/verified with OJP release key (`.asc`) |
+| Linux ARM64 portable archive | `OJP-Work-0.9.0-linux-arm64.tar.gz` | 10,592,792 bytes | `08e0dc907c037ded4be84c2292e3ae4745677e0d627597968995d7d0750bc71e` | OpenPGP signed/verified with OJP release key (`.asc`) |
+| Linux x86_64 AppImage | `OJP-Work-0.9.0-linux-x86_64.AppImage` | 89,512,440 bytes | `5e733002ad820fc2a636588f27b6b2001184b7ba0c2e094f6ad115b31f626106` | OpenPGP signed/verified with OJP release key (`.asc`) |
+| Linux x86_64 Debian/Ubuntu package | `OJP-Work-0.9.0-linux-x86_64.deb` | 11,040,570 bytes | `29ef570c5f43c42d60d21c849f0064f41a9176792ea0edb78a277acf6541ca30` | OpenPGP signed/verified with OJP release key (`.asc`) |
+| Linux x86_64 RPM package | `OJP-Work-0.9.0-linux-x86_64.rpm` | 11,043,656 bytes | `b60856898bf92faaa17fe332dd769d4d96899e9a2524283a4f127d48acc4c903` | OpenPGP signed/verified with OJP release key (`.asc`) |
+| Linux x86_64 portable archive | `OJP-Work-0.9.0-linux-x86_64.tar.gz` | 10,791,798 bytes | `7017a963a2c477f85ce64e43206e8ea91abf83aac4690fdae018fcb63549296e` | OpenPGP signed/verified with OJP release key (`.asc`) |
+| macOS Apple Silicon DMG (arm64) | `OJP-Work-0.9.0-macos-arm64.dmg` | 13,142,168 bytes | `df9c206336a375b9b9c6ba20ca64a808d73cdcf7fc69a45c3d0d797de53fd892` | Developer ID signed (hardened runtime + timestamp), Apple notarised and stapled, Gatekeeper accepted |
+| macOS Apple Silicon ZIP application archive | `OJP-Work-0.9.0-macos-arm64.zip` | 11,529,268 bytes | `93554962b16bd04a615cf50c468006bb9b02c192c4506c4ea970de3494f6cc22` | Developer ID signed (hardened runtime + timestamp), Apple notarised and stapled, Gatekeeper accepted |
+| macOS Universal DMG (x86_64 + arm64) | `OJP-Work-0.9.0-macos-universal.dmg` | 23,624,296 bytes | `4ee1c3224d29c6b41ab743d8a0687b84a3eec51281be4b76c57f3c5bfc68eb0c` | Developer ID signed (hardened runtime + timestamp), Apple notarised and stapled, Gatekeeper accepted |
+| macOS Universal ZIP application archive | `OJP-Work-0.9.0-macos-universal.zip` | 22,060,860 bytes | `333aeab1501b4e690326065ffb7b653ddf31906941430ee514a39f42a40ed153` | Developer ID signed (hardened runtime + timestamp), Apple notarised and stapled, Gatekeeper accepted |
+| Windows x64 portable ZIP | `OJP-Work-0.9.0-windows-x64-portable.zip` | 10,356,093 bytes | `58e72f98a2ef6b37f1ea9bed69aee730ac1a9f9486b0756eba5ec8d49e8f299b` | **Unsigned (founder-approved public distribution; no Authenticode certificate)**; SHA-256, Defender scan and native smoke verified; SmartScreen may warn — never disable security protections |
+| Windows x64 NSIS installer (current user) | `OJP-Work-0.9.0-windows-x64-setup.exe` | 9,538,035 bytes | `fedc94e3592295002f9458eece830f7c8e727c2e1f2e3e4c119e42b3e0230e34` | **Unsigned (founder-approved public distribution; no Authenticode certificate)**; SHA-256, Defender scan and native smoke verified; SmartScreen may warn — never disable security protections |
 
-**Not produced / not supported:** dedicated Intel-only macOS package (covered by the Universal build; `lipo` confirms `x86_64 arm64`), Windows ARM64 native build (support where a native ARM64 runner is available; optional self-hosted job not executed). No Windows Authenticode signature is claimed or required under the founder-approved unsigned distribution policy.
+**Not produced / not supported:** dedicated Intel-only macOS package (covered by the Universal build; `lipo` confirms `x86_64 arm64`); Windows ARM64 is a future enhancement only and no Windows ARM64 artefact is published or advertised for 0.9.0. No Windows Authenticode signature is claimed or required under the founder-approved unsigned distribution policy.
 
 ## Metadata and verification files
 
 - `BUILD-INFO.txt` / `BUILD-INFO-<label>.json|txt` — per-platform build, signing, notarisation and embedded-key record.
-- `SHA256SUMS` — combined SHA-256 checksums for all release artefacts.
+- `SHA256SUMS` — combined SHA-256 checksums for all 14 release artefacts.
 - `SHA256SUMS-linux.txt` + `.asc` — combined OpenPGP-signed Linux checksum manifest covering both x86_64 and ARM64 (also detached `.asc` per Linux artefact), verified with the pinned OJP release key (`ojp-release-signing-key.asc`, fingerprint `ECD39471972E02C97FA953C9795F4FCD02840395`). See `LINUX-SIGNING.md`.
-- `update-manifest.json` + `.sig` — combined Ed25519-signed update manifest (`ojp-work-update-1`, public key embedded in desktop builds) covering macOS arm64/Universal, Windows x64 and Linux x86_64/ARM64 DMG/installer/AppImage artefacts; public feed/update activation remains gated on final launch approval.
-- `sbom.spdx.json` — SPDX-2.3 SBOM generated by Anchore Syft 1.42.3 for the source release.
+- `update-manifest.json` + `.sig` — combined Ed25519-signed update manifest (`ojp-work-update-1`, public key embedded in desktop builds) covering macOS arm64/Universal, Windows x64 and Linux x86_64/ARM64 AppImage installer artefacts; public feed/update activation remains gated on final launch approval.
+- `sbom.spdx.json` — SPDX-2.3 SBOM generated by Anchore Syft for the rebuilt source release.
 - `CHANGELOG.md`, `LICENSE.md`, `THIRD_PARTY_NOTICES.md`, `README-<label>.txt`, `LEGAL_REVIEW_STATUS.md`, `RELEASE-NOTES.md`.
 
 ### Verify checksums and signatures
 
 ```bash
 cd v0.9.0
-shasum -a 256 -c SHA256SUMS            # macOS
+shasum -a 256 -c SHA256SUMS            # macOS and Windows files
 sha256sum -c SHA256SUMS-linux.txt      # Linux
 gpg --import ojp-release-signing-key.asc
 gpg --verify SHA256SUMS-linux.txt.asc SHA256SUMS-linux.txt
@@ -48,17 +48,18 @@ gpg --verify OJP-Work-0.9.0-linux-x86_64.AppImage.asc OJP-Work-0.9.0-linux-x86_6
 gpg --verify OJP-Work-0.9.0-linux-arm64.AppImage.asc OJP-Work-0.9.0-linux-arm64.AppImage
 ```
 
-On Windows PowerShell, compare `Get-FileHash -Algorithm SHA256` for the downloaded installer/portable ZIP against `SHA256SUMS`; verify `BUILD-INFO-windows-x64.json` records the founder-approved unsigned status and do not expect an Authenticode signature. Check the public-key fingerprint matches `ECD3 9471 972E 02C9 7FA9  53C9 795F 4FCD 0284 0395` before trusting it. On the source repository, `python3 scripts/verify_release.py v0.9.0 --require-update-manifest --verify-gpg` verifies checksum coverage, the signed update manifest and all Linux OpenPGP signatures.
+On Windows PowerShell, compare `Get-FileHash -Algorithm SHA256` for the downloaded installer/portable ZIP against `SHA256SUMS`; verify `BUILD-INFO-windows-x64.json` records the founder-approved unsigned status and do not expect an Authenticode signature. Check the public-key fingerprint matches `ECD3 9471 972E 02C9 7FA9 53C9 795F 4FCD 0284 0395` before trusting it. The source repository `scripts/verify_release.py` verifies checksum coverage, the signed update manifest and all Linux OpenPGP signatures.
 
 ## Important caveats
 
-- **macOS:** both Universal and arm64 apps/DMGs are Developer ID signed (hardened runtime + timestamp), Apple notarised, stapled and Gatekeeper accepted (`spctl` = `accepted`, `source=Notarized Developer ID`); native smoke tests passed. No new Apple credentials were created for this release.
+- **macOS:** both Universal and arm64 apps/DMGs are Developer ID signed (hardened runtime + timestamp), Apple notarised, stapled and Gatekeeper accepted (`spctl` = `accepted`, `source=Notarized Developer ID`); native smoke tests passed.
 - **Windows:** builds are unsigned under explicit founder approval; native Windows x64 build, Defender scan, SHA-256 checksums, DPAPI/auth/licensing/entitlement/update tests and clean install/launch/uninstall smoke are recorded in `RELEASE_READINESS.md` in the source repository. SmartScreen may warn; install only from the official OJP release repository, verify the published SHA-256 checksum, and never disable Windows security protections.
-- **Linux:** native x86_64 and ARM64 builds passed Rust/Python tests and enhanced smoke (checksums, Secret Service credential round-trip, `.deb` install/desktop entry/icon/launch/database creation/uninstall, AppImage Xvfb launch); signed/verified with the existing OJP release key and custodian keychain passphrase. CI signing secrets are not configured; local signing is verified.
-- **Live customer billing is guarded.** Production licensing runs `STRIPE_MODE=live` with the founder-approved existing shared restricted live Stripe key, live catalogue/portal and active dedicated live webhook `we_1Uq9UJBgd75dgB1CbrrR9keV`, but `OJP_BILLING_ALLOW_LIVE=false` keeps checkout disabled (`live_payments_enabled=false`, `checkout_available=false`). No live charge, customer, subscription or invoice exists. The approved single-subscription cross-platform live smoke test (`LIVE_SMOKE_TEST_PLAN.md`), founder legal approval and explicit final public launch approval remain outstanding.
-- **Legal policies are drafts.** The complete consolidated package (`legal/` in the source repo) and website policy pages are marked proposed for founder/legal review; not legally approved. Support contact: `hello@ojpapps.com`.
+- **Linux:** native x86_64 and ARM64 builds passed enhanced smoke (checksums, Secret Service credential round-trip, `.deb` install/desktop entry/icon/launch/database creation/uninstall, AppImage Xvfb launch) and are OpenPGP-signed/verified with the existing OJP release key. CI signing secrets are now configured in protected environments; local custodian signing/verification was also performed.
+- **Live customer billing is guarded.** Production licensing runs `STRIPE_MODE=live` with the founder-approved existing shared restricted live key, live catalogue/portal and active dedicated live webhook `we_1Uq9UJBgd75dgB1CbrrR9keV`, but `OJP_BILLING_ALLOW_LIVE=false` keeps checkout disabled (`live_payments_enabled=false`, `checkout_available=false`) with a server-side deadline fail-safe and `scripts/live_guard.py`. No live charge, customer, subscription or invoice exists. The approved single-subscription cross-platform live smoke test (`LIVE_SMOKE_TEST_PLAN.md`), founder legal approval and explicit final public launch approval remain outstanding.
+- **Legal policies are drafts.** The complete consolidated package (`legal/` in the source repo, mirrored in `LEGAL_REVIEW_STATUS.md`) and website policy pages are marked proposed for founder/legal review; not legally approved. Support contact: `hello@ojpapps.com`.
 - **Browser demo is simulated** and not shipped as the desktop app. OJP Model v0.3.0-RC3 is experimental, macOS Apple Silicon only; Windows/Linux use local GGUF runners or configured cloud providers; no model weights bundled.
-- **Visibility:** repository and release remain private; changing visibility, publishing downloads, deploying the website multi-OS download branch (`downloadMatrix.approved=true`), or announcing launch requires explicit owner approval. Never commit API keys, Stripe secrets, signing keys or customer data here.
+- **Document dependency remediation:** PDF/PPTX generation uses Python standard-library code; Pillow/ReportLab/python-pptx were removed from runtime requirements (Pillow CVE-2026-137940/GHSA-rr9w-vmjp-9cg9 had no fixed release).
+- **Visibility:** repository and release remain private/draft; changing visibility, publishing downloads, deploying the website multi-OS download branch (`downloadMatrix.approved=true`), or announcing launch requires explicit owner approval. Never commit API keys, Stripe secrets, signing keys or customer data here.
 
 ## Screenshots
 

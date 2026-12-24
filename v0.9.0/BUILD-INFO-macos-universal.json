@@ -8,7 +8,7 @@
   "signing_authority": "Developer ID Application: Obinna Johnphill (PXB5V7FW3K)",
   "notarization_status": "notarised by Apple and stapled (app and DMG)",
   "hardened_runtime": true,
-  "built_at": "2026-12-24T10:28:43Z",
+  "built_at": "2026-12-24T17:45:17Z",
   "licensing_service": "https://work-licensing.ojpapps.com",
   "update_manifest": "https://ojpapps.com/ojp-work/updates/stable.json",
   "license_public_key_id": "ojp-work-prod-1",
@@ -22,7 +22,5 @@
       "file": "OJP-Work-0.9.0-macos-universal.zip",
       "format": "zip"
     }
-  ],
-  "notarization_completed_at": "2026-12-24T14:50:13Z",
-  "notarization_verification": "xcrun stapler validate + spctl accepted source=Notarized Developer ID (app and DMG)"
+  ]
 }

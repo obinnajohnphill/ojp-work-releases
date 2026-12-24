@@ -3,36 +3,36 @@
   "platforms": {
     "linux-arm64": {
       "format": "AppImage",
-      "sha256": "7926de934721acd141419795c4fb542981ed6f5be1557ac2ba166c445ce3ee11",
-      "size": 87341576,
+      "sha256": "131cc4556ccd1333625f8f13f1b3d413ca5f30fa03d2f9edc260bf6c8561013c",
+      "size": 87357960,
       "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v0.9.0/OJP-Work-0.9.0-linux-arm64.AppImage"
     },
     "linux-x64": {
       "format": "AppImage",
-      "sha256": "631195134b733e28d6763c3839341a9a81dd3a7a7f9f9f36c06c645e5284d1f2",
-      "size": 89508344,
+      "sha256": "5e733002ad820fc2a636588f27b6b2001184b7ba0c2e094f6ad115b31f626106",
+      "size": 89512440,
       "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v0.9.0/OJP-Work-0.9.0-linux-x86_64.AppImage"
     },
     "macos-arm64": {
       "format": "dmg",
-      "sha256": "1d55dae10091c834abbc7b769a7de3c7469fcbfa1037545ac719106efa5f6993",
-      "size": 13137466,
+      "sha256": "df9c206336a375b9b9c6ba20ca64a808d73cdcf7fc69a45c3d0d797de53fd892",
+      "size": 13142168,
       "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v0.9.0/OJP-Work-0.9.0-macos-arm64.dmg"
     },
     "macos-universal": {
       "format": "dmg",
-      "sha256": "eb334581100d2b7678e38cbfc2573dfc3f7cb5d3ced2295e2ed7a31304f6a351",
-      "size": 23613292,
+      "sha256": "4ee1c3224d29c6b41ab743d8a0687b84a3eec51281be4b76c57f3c5bfc68eb0c",
+      "size": 23624296,
       "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v0.9.0/OJP-Work-0.9.0-macos-universal.dmg"
     },
     "windows-x64": {
       "format": "exe",
-      "sha256": "97d5f125bb228c216fcfbc67a8bd192575d1022a49df5c1e81809a2099de3167",
-      "size": 9529808,
+      "sha256": "fedc94e3592295002f9458eece830f7c8e727c2e1f2e3e4c119e42b3e0230e34",
+      "size": 9538035,
       "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v0.9.0/OJP-Work-0.9.0-windows-x64-setup.exe"
     }
   },
-  "published_at": "2026-12-24T15:37:14Z",
+  "published_at": "2026-12-24T17:55:03Z",
   "schema": 1,
   "version": "0.9.0"
 }

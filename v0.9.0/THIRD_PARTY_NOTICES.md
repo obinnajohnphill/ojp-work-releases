@@ -47,10 +47,9 @@ OJP Work is proprietary software from OJP Applications Ltd. It uses open-source 
 | httpx | BSD-3-Clause | Test client transport and HTTP utilities |
 | stripe (Python SDK) | MIT | Server-side Stripe Checkout, Customer Portal, invoices and webhook signature verification |
 | cryptography | Apache-2.0 / BSD-3-Clause | Ed25519 signing in licensing service |
-| python-docx, python-pptx, openpyxl | MIT | Document generation |
-| reportlab | BSD-style | PDF generation |
+| python-docx, openpyxl | MIT | Document generation |
+| PDF and PPTX creation | Standard-library writer in `sidecar/document_tool.py`; generated with no Pillow/ReportLab/python-pptx dependency | PDF and PowerPoint generation |
 | pypdf | BSD-3-Clause | PDF inspection |
-| Pillow | HPND (Historical Permission Notice and Disclaimer) | Image handling for documents |
 | pytest | MIT | Tests only |
 
 ## Platform runtime components

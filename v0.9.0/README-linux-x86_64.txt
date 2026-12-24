@@ -26,6 +26,3 @@ Verification:
   sha256sum -c SHA256SUMS
   When signed, verify SHA256SUMS-linux.txt(.asc) and each .asc with
   LINUX-SIGNING.md and ojp-release-signing-key.asc.
-
-Signed release: verify SHA256SUMS-linux.txt.asc and each detached .asc with
-scripts/verify-linux-release.sh and keys/ojp-release-signing-key.asc.
