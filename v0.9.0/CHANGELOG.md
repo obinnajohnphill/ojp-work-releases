@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.9.0] — Public release (24 December 2026)
+
+### Released
+
+- **Public launch of OJP Work 0.9.0** by OJP Applications Ltd for macOS 11+ (Universal `x86_64`+`arm64` and Apple Silicon `arm64`), Windows 10/11 x64 (NSIS installer and portable ZIP) and Linux x86_64/ARM64 (AppImage, `.deb`, `.rpm`, `.tar.gz`).
+- **Verified distribution:** 14 release artefacts published with combined `SHA256SUMS`, per-artefact SHA-256 checksums, OpenPGP-signed `SHA256SUMS-linux.txt` and detached `.asc` signatures, per-platform `BUILD-INFO`, SPDX-2.3 SBOM and a signed 5-platform update manifest.
+- **Platform signing:** macOS Developer ID signed, Apple notarised/stapled and Gatekeeper accepted; Windows x64 unsigned under explicit founder-approved public distribution policy (SmartScreen warning documented; no Authenticode certificate claimed); Linux packages OpenPGP signed/verified with the existing OJP release key (`ECD3 9471 972E 02C9 7FA9 53C9 795F 4FCD 0284 0395`).
+- **Public signed update feed activated:** `https://ojpapps.com/ojp-work/updates/stable.json` and `.sig`; desktop update checks remain user-initiated with Ed25519 manifest and SHA-256 verification and no silent installation.
+- **Production live subscriptions enabled for eligible UK customers:** Community £0/£0; Professional £19.99/month or £199.99/year; Business £39.99/month or £399.99/year; Enterprise by enquiry. Prices in GBP; OJP Applications Ltd is not currently UK VAT registered, no VAT added, `tax_behavior=unspecified`, automatic tax/tax-ID collection disabled, sales restricted to GB. Managed in-app via Stripe Checkout and the Customer Portal.
+- **Stripe verification before launch:** full Stripe test-mode lifecycle passed (Checkout £19.99/tax 0, webhooks, subscription lifecycle, portal, entitlement verification, cancellation/revocation, refund flows). Live restricted-key connectivity, active products/prices, dedicated Customer Portal configuration `bpc_1Uq1VsBgd75dgB1C9V72XkF9` and dedicated live webhook `we_1Uq9UJBgd75dgB1CbrrR9keV` at `https://work-licensing.ojpapps.com/webhooks/stripe` (11 events) were verified with non-financial operations. The founder waived the live payment smoke test on 24 December 2026 and accepted residual risk; **no live charge was made**; the first genuine transaction is monitored with alerting and rollback procedures.
+- **Legal policies approved by the founder for publication effective 24 December 2026** (Terms of Service, EULA, Privacy Policy, Cancellation, Refund and Support Policy) at `https://ojpapps.com/ojp-work/terms`, `/eula`, `/privacy` and `/refunds`; founder approval is not independent professional legal review and unresolved items remain disclosed for legal advisers.
+- **Website:** OJP Work public release, downloads, pricing (UK-only paid subscriptions), release notes, system requirements, screenshots and approved legal pages deployed to `https://ojpapps.com/`; homepage, products catalogue, navigation/footer and structured metadata updated; verified production versions refreshed for all 12 commercial products plus the OJP Model experimental pre-release (BizPilot 1.1.1, Nzuko 1.0.7, PDFPilot App Store link on the UK storefront).
+- **Operations:** monitoring/alerting and encrypted off-host backups remain active; Render owner failure notifications enabled; first customer transaction monitoring and rollback procedures documented.
+
+### Superseded planning notes
+
+Earlier entries below dated 24 December 2026 describe the release candidate and preparation stages. Statements in those historical entries that policies were drafts, that live billing was guarded, or that public launch approval was outstanding were superseded by this public release. Distribution repository `ojp-work-releases` is public; the OJP Work source repository remains private.
+
 All notable changes are documented here. Versions follow semantic versioning; 0.9.x is a commercial release candidate.
 
 ## [Unreleased] — Stripe subscription integration (feature branch)
