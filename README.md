@@ -63,4 +63,16 @@ On Windows PowerShell, compare `Get-FileHash -Algorithm SHA256` for the download
 
 ## Screenshots
 
-Browser-demo screenshots of OJP Work 0.9.0 (simulated local data) are under [`screenshots/`](screenshots/): workspace, account, automations, models, permissions, documents and modes.
+Browser-demo screenshots of OJP Work 0.9.0. Screenshots are from the labelled browser demo backend: responses, tasks, documents, licences and billing data are simulated locally.
+
+| Workspace and approvals | Account and plans |
+| --- | --- |
+| ![Workspace showing the activity panel and a pending run_command approval](https://raw.githubusercontent.com/obinnajohnphill/ojp-work-releases/main/screenshots/workspace-chat.png) | ![Account and plan view with entitlement and plan cards](https://raw.githubusercontent.com/obinnajohnphill/ojp-work-releases/main/screenshots/account.png) |
+| **Automations** | **Models** |
+| ![Automations view with scheduled workflows and templates](https://raw.githubusercontent.com/obinnajohnphill/ojp-work-releases/main/screenshots/automations.png) | ![Models view with provider cards and OJP Model RC3 verification](https://raw.githubusercontent.com/obinnajohnphill/ojp-work-releases/main/screenshots/models.png) |
+| **Tool permissions** | **Documents** |
+| ![Tool permissions matrix with allow, approval and deny decisions](https://raw.githubusercontent.com/obinnajohnphill/ojp-work-releases/main/screenshots/permissions.png) | ![Documents view with generated artefacts](https://raw.githubusercontent.com/obinnajohnphill/ojp-work-releases/main/screenshots/documents.png) |
+
+### Agent mode menu
+
+![Agent mode menu](https://raw.githubusercontent.com/obinnajohnphill/ojp-work-releases/main/screenshots/modes.png)
