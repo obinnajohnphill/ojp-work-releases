@@ -1,0 +1,14 @@
+Version: 0.9.0
+Platform: macOS 11+ Apple Silicon (arm64)
+Build date: 2026-12-24
+Signing identity: Developer ID Application: Obinna Johnphill (PXB5V7FW3K)
+Hardened runtime: yes
+Secure timestamp: yes
+Notarisation: pending (Developer ID signed, not yet notarised/stapled)
+Signing key embedded: production Ed25519 public key (key ID ojp-work-prod-1)
+Licensing base URL: https://work-licensing.ojpapps.com
+Live billing enabled: no (awaiting final launch approval)
+Secret scan: passed (scripts/scan_release_secrets.py)
+Checksums:
+1741a8d713b4c7655147a33871fd59ea6487f96000b38e65def2ee77e881d313  OJP-Work-0.9.0-macos-arm64.zip
+768f0ddb2e524d611c004ce4ebd3c71eee2e29d14ab474f555b407439f5cdefa  OJP-Work-0.9.0-macos-arm64.dmg
