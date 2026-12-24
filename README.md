@@ -4,6 +4,20 @@ Distribution repository for OJP Work by OJP Applications Ltd.
 
 **Status:** private pre-release staging. Visibility change and public distribution require owner authorisation.
 
+## Screenshots
+
+Browser-demo screenshots of OJP Work 0.9.0 are in [`screenshots/`](screenshots/):
+
+- [workspace-chat.png](screenshots/workspace-chat.png) — workspace, activity timeline and approval card
+- [account.png](screenshots/account.png) — account, subscription summary and billing history
+- [automations.png](screenshots/automations.png) — persistent workflows and templates
+- [models.png](screenshots/models.png) — providers and OJP Model RC3 verification
+- [permissions.png](screenshots/permissions.png) — deterministic tool permission matrix
+- [documents.png](screenshots/documents.png) — generated local artefacts
+- [modes.png](screenshots/modes.png) — agent mode menu
+
+Screenshots are from the labelled browser demo backend: responses, tasks, documents, licences and billing data are simulated locally.
+
 ## v0.9.0 — macOS release candidate
 
 Files are under [`v0.9.0/`](v0.9.0/):
