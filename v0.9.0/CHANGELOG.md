@@ -4,6 +4,15 @@ All notable changes are documented here. Versions follow semantic versioning; 0.
 
 ## [Unreleased] — Stripe subscription integration (feature branch)
 
+### Added — production readiness follow-up (24 December 2026)
+
+- Owner confirmed OJP Applications Ltd is not UK VAT registered; prices remain in GBP with no VAT added. Added configurable tax flags (`OJP_WORK_STRIPE_AUTOMATIC_TAX=false`, `OJP_WORK_STRIPE_TAX_ID_COLLECTION=false`, `OJP_WORK_BILLING_ADDRESS_COLLECTION=required`), tax `unspecified` prices, and a default GB sales allow-list enforced at checkout and in signed webhooks. Documented future VAT/international tax migration in `TAX_CONFIGURATION.md`.
+- Created live Stripe products/prices via Stripe MCP (Professional `prod_VrkzI4TIMpYOJg` with monthly/annual prices; Business `prod_VrkzfI1vtYJRhs` with monthly/annual prices; all GBP recurring count 1, `tax_behavior=unspecified`) and dedicated non-default live Customer Portal configuration `bpc_1Uq1VsBgd75dgB1C9V72XkF9`; generic shared default configuration created because live account had none.
+- Re-ran complete real Stripe test-mode lifecycle under final no-VAT config (checkout £19.99 tax 0, portal upgrade/downgrade/cancel, test-clock renewal/failed payment/grace, revocation, production-key Rust verification).
+- Implemented persistent SQLite-backed rate limiting (survives restart), actual Google Workspace SMTP delivery verification accepted by Google, security assessment, live smoke test plan and updated operations/runbook.
+- Built Developer ID signed (hardened runtime + timestamp) macOS app/DMG with secret scan; prepared private release repository `ojp-work-releases` tag `v0.9.0` with checksums, licence, notices and BUILD-INFO (notarisation pending credentials).
+- Added OJP Work to ojpapps.com product catalogue, home page, footer, screenshots, pricing and legal pages (`/ojp-work/`, `/ojp-work/privacy`, `/ojp-work/terms`, `/ojp-work/refunds`), with policies proposed for founder/legal review; website deployed via Vercel.
+
 ### Added
 
 - Independent OJP Work billing service in `services/licensing/app.py`: account registration/login/logout with PBKDF2-HMAC-SHA256 password hashing and hashed 30-day sessions; SQLite tables for accounts, sessions, checkouts, subscriptions, webhook events and token issuance.
@@ -19,7 +28,7 @@ All notable changes are documented here. Versions follow semantic versioning; 0.
 - Deployment and operations assets: root-context `services/licensing/Dockerfile` with non-root user and healthcheck, root `.dockerignore`, reference `services/licensing/render.yaml`, SQLite online backup/restore scripts with integrity checks, structured JSON logging with sanitised paths (no verification/reset tokens in access logs) and `services/licensing/OPERATIONS.md` runbook covering monitoring, backups, key custody/rotation/revocation/compromise and email operations.
 - Real Stripe test-mode lifecycle verified (test sandbox only): two test products/four test prices, dedicated non-default test portal configuration, browser Checkout with test card, `stripe listen` signed webhooks, activation, invoices, portal UI upgrade/downgrade/cancellation, test-clock renewal and failed-payment/grace flow, production-key token verification in Python and Rust, revocation; test data and IDs recorded in `STRIPE_INTEGRATION.md`.
 - Documentation: updated `STRIPE_INTEGRATION.md`, `STRIPE_PRODUCTION_APPROVAL.md`, `SUBSCRIPTIONS.md`, `KNOWN_LIMITATIONS.md`, `RELEASE_READINESS.md`, API/testing/development docs and ADR 0009.
-- Tests: 139 Vitest, 73 Rust, 26 sidecar pytest, 41 licensing pytest and 23 Playwright tests passing locally.
+- Tests: 139 Vitest, 73 Rust, 26 sidecar pytest, 46 licensing pytest and 23 Playwright tests passing locally; website tests 109 passing.
 
 ### Security
 
@@ -35,8 +44,9 @@ All notable changes are documented here. Versions follow semantic versioning; 0.
 
 ### Not done in this change
 
-- No live Stripe resources, webhook endpoints, live portal configurations or charges were created. Live OJP Work product/price creation is deferred pending VAT/tax confirmation, production hostname and owner approval (`STRIPE_PRODUCTION_APPROVAL.md`).
-- Production hosting/deployment at `https://licensing.ojpapps.com` is blocked: the hostname still serves the shared OJP IDE/OJP AI Platform service and no Render/Vercel credentials or new recurring-cost approval are available. Production SMTP delivery and production webhook registration remain unverified.
+- Live customer billing is not enabled and no live Stripe charge exists. Production webhook endpoint registration, live smoke test execution and final public launch/visibility approval remain outstanding (`LIVE_SMOKE_TEST_PLAN.md`, `RELEASE_READINESS.md`).
+- Staging/production licensing deployment (`work-licensing-staging.ojpapps.com`, `work-licensing.ojpapps.com`) is blocked by unavailable Render/container-hosting credentials and budget approval; existing shared `licensing.ojpapps.com` was not changed.
+- Apple notarisation/stapling and final legal review of proposed policies remain pending credentials/review.
 
 ## [0.9.0] — 2026-12-23
 
