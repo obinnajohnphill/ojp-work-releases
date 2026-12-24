@@ -25,7 +25,7 @@ See `BUILD-INFO.txt` / `README.md` for exact sizes, checksums and signing status
 - Apple notarisation and stapling for macOS apps/DMGs (`spctl` currently `Unnotarized Developer ID`).
 - Windows x64 native build/install/launch/uninstall/DPAPI tests and Authenticode signing certificate; optional Windows ARM64 native runner.
 - Linux x86_64 native packages and repeatable CI OpenPGP signing secrets; optional Linux ARM64 CI runner.
-- Production live Stripe cutover: restricted live runtime key, live webhook registration, owner-approved single-subscription cross-platform live smoke test with immediate cancel/refund.
+- Production live Stripe cutover: dedicated live webhook endpoint `we_1Uq9UJBgd75dgB1CbrrR9keV` is registered at `https://work-licensing.ojpapps.com/webhooks/stripe` (11 events) with its dedicated signing secret stored in Render secret env `OJP_WORK_PROD_LIVE_STRIPE_WEBHOOK_SECRET`; the existing shared `OJP Licensing – Production` restricted live key was assessed via non-financial API probes and is unsuitable for OJP Work runtime reuse (account-wide Products/Prices/Subscriptions/Refunds/Coupons/Webhook/Billing Portal Configuration write permissions and isolation risk). A separate least-privilege OJP Work runtime key is required, followed by the owner-approved single-subscription cross-platform live smoke test with immediate cancel/refund. Production remains guarded test mode (`stripe_mode=test`, `live_payments_enabled=false`).
 - Founder/legal review of Terms, EULA, Privacy, Acceptable Use/AI Disclosure and Refund/Support policies (currently marked proposed); website multi-OS download activation/deployment.
 - Final public launch/release-repository visibility approval, edge monitoring/rate limiting/backups and final clean-machine verification on native macOS/Windows/Linux desktops.
 
@@ -35,6 +35,7 @@ See `BUILD-INFO.txt` / `README.md` for exact sizes, checksums and signing status
 - Rust: 86 tests passed on macOS; 84 tests passed in native Linux ARM64 container; Windows DPAPI test compiled for native Windows CI; Windows `platform`/`secrets` modules type-checked for `x86_64-pc-windows-msvc`.
 - Python: 26 sidecar + 46 licensing tests passed on macOS and in Linux ARM64 container.
 - Secret scan passed (repo + staged artefacts); release assembly/checksums/update-manifest signature/Linux OpenPGP verification passed.
+- Production Stripe non-financial verification: existing shared restricted live key permissions probed without creating objects; OJP Work live products/prices/portal configs verified active/unchanged; existing shared webhook untouched; dedicated OJP Work live webhook registered/readback enabled; 0 live customers/subscriptions/invoices; production/staging `/health` remain guarded test mode.
 - Website preparation branch (local, not deployed): 110 tests passed; multi-OS detection and download matrix remain gated (`approved: false`).
 
 ## Support and legal
