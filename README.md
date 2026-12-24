@@ -1,65 +1,57 @@
 # OJP Work Releases
 
-Distribution repository for OJP Work by OJP Applications Ltd.
+Distribution repository for OJP Work 0.9.0 by OJP Applications Ltd.
 
-**Status:** private pre-release staging. Visibility change and public distribution require owner authorisation.
+**Status: private pre-release candidate (24 December 2026). Public visibility, public download activation and live customer billing require explicit owner launch approval. Do not publish or announce this repository as a public release yet.**
 
-## Screenshots
+## v0.9.0 release candidate assets
 
-Browser-demo screenshots of OJP Work 0.9.0. Screenshots are from the labelled browser demo backend: responses, tasks, documents, licences and billing data are simulated locally.
+All files are under [`v0.9.0/`](v0.9.0/). The candidate includes:
 
-### Workspace, activity timeline and approval card
+| Platform | Artifact | Format | Size | SHA-256 | Signing status |
+| --- | --- | --- | ---: | --- | --- |
+| macOS Universal | `OJP-Work-0.9.0-macos-universal.dmg` | DMG (`x86_64` + `arm64`) | 23,611,581 bytes | `5b86760a928654e71fd4b48455199c7fcec79905fc8d10e25949d601a272d12a` | Developer ID signed, hardened runtime, timestamp; **not notarised** |
+| macOS Universal | `OJP-Work-0.9.0-macos-universal.zip` | ZIP application archive | 22,048,681 bytes | `d1c485af31bbf195ed07b7fcb66a7f086bed814d3a577ee5a535f3def696b585` | Same signed app bundle; **not notarised** |
+| macOS Apple Silicon | `OJP-Work-0.9.0-macos-arm64.dmg` | DMG (`arm64`) | 13,135,776 bytes | `f119814fb3fc705408ea93a9b3ce72924cb3e0a8f6e37b7eedf224a791b30224` | Developer ID signed, hardened runtime, timestamp; **not notarised** |
+| macOS Apple Silicon | `OJP-Work-0.9.0-macos-arm64.zip` | ZIP application archive | 11,520,635 bytes | `33e83b578671b73f9edb01cceec61801989fbdb835e54cc6a4cea0e848a4e827` | Same signed app bundle; **not notarised** |
+| Linux ARM64 | `OJP-Work-0.9.0-linux-arm64.AppImage` | AppImage | 87,341,576 bytes | `7926de934721acd141419795c4fb542981ed6f5be1557ac2ba166c445ce3ee11` | OpenPGP signed/verified (`.asc`) |
+| Linux ARM64 | `OJP-Work-0.9.0-linux-arm64.deb` | Debian/Ubuntu package | 10,877,646 bytes | `0b80681cb9c552575feb2c0b78f2fd5142c083ca63402b86161d117a2a213f48` | OpenPGP signed/verified (`.asc`) |
+| Linux ARM64 | `OJP-Work-0.9.0-linux-arm64.rpm` | RPM package | 10,883,122 bytes | `2af4fe82fe65545cb4901c73d365543cce3b397fef6a4fa84884d2650fa60c53` | OpenPGP signed/verified (`.asc`) |
+| Linux ARM64 | `OJP-Work-0.9.0-linux-arm64.tar.gz` | Portable archive | 10,587,322 bytes | `880e6abdb1f3fbdc953e60a061a535ab8910676adb885ed96e8376bd64fb6663` | OpenPGP signed/verified (`.asc`) |
 
-![Workspace chat screenshot](screenshots/workspace-chat.png)
+**Not yet in this asset set:** Windows x64 installer/portable package (native Windows runner + Authenticode certificate pending; build script/CI prepared), Linux x86_64 packages (native x86_64 runner pending), dedicated Intel-only macOS package (covered by the Universal build), Apple notarisation tickets, live Stripe billing. Unsupported/unsigned builds must not be represented as signed.
 
-### Account, subscription summary and billing history
+## Metadata and verification files
 
-![Account screenshot](screenshots/account.png)
+- `BUILD-INFO.txt` / `BUILD-INFO-<label>.json|txt` — per-platform build, signing, notarisation and embedded-key record.
+- `SHA256SUMS` — combined SHA-256 checksums for all 8 artefacts.
+- `SHA256SUMS-linux.txt` + `.asc` — OpenPGP-signed Linux checksum manifest (also detached `.asc` per Linux artefact), verified with the pinned OJP release key (`ojp-release-signing-key.asc`, fingerprint `ECD39471972E02C97FA953C9795F4FCD02840395`). See `LINUX-SIGNING.md`.
+- `update-manifest.json` + `.sig` — Ed25519-signed update manifest (`ojp-work-update-1`, public key embedded in the desktop builds) for the built platforms; public feed/update activation is pending launch approval.
+- `CHANGELOG.md`, `LICENSE.md`, `THIRD_PARTY_NOTICES.md`, `README-<label>.txt`.
 
-### Persistent workflows and templates
-
-![Automations screenshot](screenshots/automations.png)
-
-### Providers and OJP Model RC3 verification
-
-![Models screenshot](screenshots/models.png)
-
-### Deterministic tool permission matrix
-
-![Permissions screenshot](screenshots/permissions.png)
-
-### Generated local artefacts
-
-![Documents screenshot](screenshots/documents.png)
-
-### Agent mode menu
-
-![Modes screenshot](screenshots/modes.png)
-
-## v0.9.0 — macOS release candidate
-
-Files are under [`v0.9.0/`](v0.9.0/):
-
-- `OJP-Work-0.9.0-macos-arm64.dmg` — disk image
-- `OJP-Work-0.9.0-macos-arm64.zip` — zipped application bundle
-- `SHA256SUMS` — SHA-256 checksums
-- `README.txt` — artefact notes
-- `CHANGELOG.md` — release changes
-
-Verify checksums:
+### Verify checksums and signatures
 
 ```bash
 cd v0.9.0
-shasum -a 256 -c SHA256SUMS
+shasum -a 256 -c SHA256SUMS            # macOS
+sha256sum -c SHA256SUMS-linux.txt      # Linux
+gpg --import ojp-release-signing-key.asc
+gpg --verify SHA256SUMS-linux.txt.asc SHA256SUMS-linux.txt
+gpg --verify OJP-Work-0.9.0-linux-arm64.AppImage.asc OJP-Work-0.9.0-linux-arm64.AppImage
 ```
 
-### Important caveats
+Check the public-key fingerprint matches `ECD3 9471 972E 02C9 7FA9  53C9 795F 4FCD 0284 0395` before trusting it. On the source repository, `python3 scripts/verify_release.py v0.9.0 --verify-gpg` also verifies update-manifest signature and all checksum coverage.
 
-- The 0.9.0 build is **ad-hoc signed only** and is **not notarised**. Gatekeeper will warn or block it on other Macs until signed and notarised with production Apple Developer credentials.
-- **Live customer billing is not enabled by this artefact.** Subscriptions are verified offline with Ed25519 tokens. The OJP Work licensing service and Stripe integration have passed a complete Stripe test-mode lifecycle; the live Stripe catalogue (two products, four prices) exists but live customer billing remains disabled pending final launch approval.
-- **Developer ID signed; notarisation pending.** The 0.9.0 macOS app and DMG are Developer ID signed with hardened runtime and a timestamp, but Apple notarisation has not yet been completed and the ticket is not stapled. Gatekeeper may warn until notarisation is finished.
-- **Visibility.** This release repository is prepared for public download distribution; changing visibility or announcing public launch requires final owner approval. The source-code repository remains private.
-- macOS 11+ on Apple Silicon is the validated target.
-- The browser demo discussed in the documentation is simulated and is not shipped as the desktop app.
-- OJP Model v0.3.0-RC3 support is experimental. No model weights are included.
-- Never commit API keys, Stripe secrets, signing keys or customer data to this repository.
+## Important caveats
+
+- **macOS notarisation pending Apple credentials.** Both Universal and arm64 apps/DMGs are Developer ID signed with hardened runtime and timestamp (`codesign --verify` passed; Universal `lipo -info` = `x86_64 arm64`), but `spctl` reports `Unnotarized Developer ID`. Gatekeeper may warn/block on other Macs until notarised and stapled.
+- **Windows and Linux x86_64 native verification pending.** Packaging/CI/smoke scripts are prepared; Windows x64 will be unsigned unless an authorised Authenticode certificate is supplied. Linux x86_64 will require native build and OJP OpenPGP signing via protected CI secrets.
+- **Linux ARM64 candidate verified natively** in an Ubuntu 24.04 arm64 container: 84 Rust tests, 26 sidecar pytest, 46 licensing pytest passed; AppImage launched headlessly for 15s under Xvfb/dbus; OpenPGP signatures verified.
+- **Live customer billing is not enabled by these artefacts.** Production licensing runs guarded Stripe test mode; the live Stripe catalogue and dedicated portal exist but live mode requires restricted runtime key, live webhook registration and owner approvals (`LIVE_SMOKE_TEST_PLAN.md`, `RELEASE_READINESS.md`).
+- **Legal policies are drafts.** Proposed terms/EULA/privacy/refund/support documents and the website pages are pending founder/legal review; not legally approved.
+- **Browser demo is simulated** and not shipped as the desktop app. OJP Model v0.3.0-RC3 is experimental, macOS Apple Silicon only; Windows/Linux use local GGUF runners or configured cloud providers; no model weights bundled.
+- **Visibility:** repository and release remain private; changing visibility, publishing downloads or announcing launch requires owner approval. Never commit API keys, Stripe secrets, signing keys or customer data here.
+
+## Screenshots
+
+Browser-demo screenshots of OJP Work 0.9.0 (simulated local data) are under [`screenshots/`](screenshots/): workspace, account, automations, models, permissions, documents and modes.

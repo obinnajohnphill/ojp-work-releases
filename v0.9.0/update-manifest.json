@@ -1,0 +1,26 @@
+{
+  "notes_url": "https://ojpapps.com/ojp-work/#release-notes",
+  "platforms": {
+    "linux-arm64": {
+      "format": "AppImage",
+      "sha256": "7926de934721acd141419795c4fb542981ed6f5be1557ac2ba166c445ce3ee11",
+      "size": 87341576,
+      "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v0.9.0/OJP-Work-0.9.0-linux-arm64.AppImage"
+    },
+    "macos-arm64": {
+      "format": "dmg",
+      "sha256": "f119814fb3fc705408ea93a9b3ce72924cb3e0a8f6e37b7eedf224a791b30224",
+      "size": 13135776,
+      "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v0.9.0/OJP-Work-0.9.0-macos-arm64.dmg"
+    },
+    "macos-universal": {
+      "format": "dmg",
+      "sha256": "5b86760a928654e71fd4b48455199c7fcec79905fc8d10e25949d601a272d12a",
+      "size": 23611581,
+      "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v0.9.0/OJP-Work-0.9.0-macos-universal.dmg"
+    }
+  },
+  "published_at": "2026-12-24T10:30:14Z",
+  "schema": 1,
+  "version": "0.9.0"
+}

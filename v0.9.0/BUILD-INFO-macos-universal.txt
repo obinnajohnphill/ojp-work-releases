@@ -1,0 +1,11 @@
+Product: OJP Work 0.9.0
+Platform: macOS (universal)
+Signing: Developer ID signed (hardened runtime) (secure timestamp) — Developer ID Application: Obinna Johnphill (PXB5V7FW3K)
+Notarisation: not notarised
+Hardened runtime: yes
+Built at: 2026-12-24T10:28:43Z
+Licensing service (production): https://work-licensing.ojpapps.com
+Licence public key: ojp-work-prod-1 (production key embedded)
+Update manifest: https://ojpapps.com/ojp-work/updates/stable.json (Ed25519 public key embedded)
+Stripe secrets in application: none
+Third-party notices: THIRD_PARTY_NOTICES.md

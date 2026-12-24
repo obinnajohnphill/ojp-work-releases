@@ -1,14 +1,20 @@
-Version: 0.9.0
-Platform: macOS 11+ Apple Silicon (arm64)
-Build date: 2026-12-24
-Signing identity: Developer ID Application: Obinna Johnphill (PXB5V7FW3K)
-Hardened runtime: yes
-Secure timestamp: yes
-Notarisation: pending (Developer ID signed, not yet notarised/stapled)
-Signing key embedded: production Ed25519 public key (key ID ojp-work-prod-1)
-Licensing base URL: https://work-licensing.ojpapps.com
-Live billing enabled: no (awaiting final launch approval)
-Secret scan: passed (scripts/scan_release_secrets.py)
-Checksums:
-1741a8d713b4c7655147a33871fd59ea6487f96000b38e65def2ee77e881d313  OJP-Work-0.9.0-macos-arm64.zip
-768f0ddb2e524d611c004ce4ebd3c71eee2e29d14ab474f555b407439f5cdefa  OJP-Work-0.9.0-macos-arm64.dmg
+OJP Work 0.9.0 release candidate
+Assembled at: 2026-12-24T10:30:14Z
+
+Platforms:
+- macos-arm64: macOS arm64 | signing: Developer ID signed (hardened runtime) (secure timestamp) | notarisation: not notarised
+- macos-universal: macOS universal | signing: Developer ID signed (hardened runtime) (secure timestamp) | notarisation: not notarised
+- linux-arm64: Linux arm64 | signing: OpenPGP signed with OJP Applications Ltd release key (SHA256SUMS-linux.txt + detached .asc) | notarisation: not applicable
+
+Assets:
+- OJP-Work-0.9.0-linux-arm64.AppImage (87341576 bytes, sha256 7926de934721acd141419795c4fb542981ed6f5be1557ac2ba166c445ce3ee11)
+- OJP-Work-0.9.0-linux-arm64.deb (10877646 bytes, sha256 0b80681cb9c552575feb2c0b78f2fd5142c083ca63402b86161d117a2a213f48)
+- OJP-Work-0.9.0-linux-arm64.rpm (10883122 bytes, sha256 2af4fe82fe65545cb4901c73d365543cce3b397fef6a4fa84884d2650fa60c53)
+- OJP-Work-0.9.0-linux-arm64.tar.gz (10587322 bytes, sha256 880e6abdb1f3fbdc953e60a061a535ab8910676adb885ed96e8376bd64fb6663)
+- OJP-Work-0.9.0-macos-arm64.dmg (13135776 bytes, sha256 f119814fb3fc705408ea93a9b3ce72924cb3e0a8f6e37b7eedf224a791b30224)
+- OJP-Work-0.9.0-macos-arm64.zip (11520635 bytes, sha256 33e83b578671b73f9edb01cceec61801989fbdb835e54cc6a4cea0e848a4e827)
+- OJP-Work-0.9.0-macos-universal.dmg (23611581 bytes, sha256 5b86760a928654e71fd4b48455199c7fcec79905fc8d10e25949d601a272d12a)
+- OJP-Work-0.9.0-macos-universal.zip (22048681 bytes, sha256 d1c485af31bbf195ed07b7fcb66a7f086bed814d3a577ee5a535f3def696b585)
+
+Update manifest: update-manifest.json + update-manifest.json.sig (signed)
+Stripe secrets are never included in release assets.

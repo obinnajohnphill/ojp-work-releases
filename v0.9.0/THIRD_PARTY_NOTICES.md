@@ -53,6 +53,10 @@ OJP Work is proprietary software from OJP Applications Ltd. It uses open-source 
 | Pillow | HPND (Historical Permission Notice and Disclaimer) | Image handling for documents |
 | pytest | MIT | Tests only |
 
+## Platform runtime components
+
+OJP Work uses the operating system's webview and credential store instead of bundling a browser engine or plaintext key file: macOS WebKit/Keychain; Windows Microsoft Edge WebView2 Runtime and Windows DPAPI; Linux WebKitGTK 4.1, GTK 3 and Secret Service via `libsecret-tools`. These platform components are governed by their own licences and terms and are not redistributed except for the optional WebView2 bootstrapper in the Windows NSIS installer. The update manifest verifier uses the existing Rust `ed25519-dalek`, `sha2`, `base64`, `reqwest` and `futures-util` dependencies listed above.
+
 ## Model assets
 
 OJP Model v0.3.0-RC3 and its foundation weights, adapters, datasets and runtime dependencies are separate artefacts published in their own repositories under their own licences. No model weights are stored in this repository. Users are responsible for complying with the foundation model and dataset licences when using OJP Model.
