@@ -21,7 +21,7 @@
 - Official OJP Work name, logo, identifiers (`uk.co.ojpapplications.ojpwork`; desktop `com.ojpapps.ojpwork`), deep links, API namespaces, store records and existing subscription product IDs/prices are unchanged.
 - Desktop version bumped to 2.1.0; licensing plans metadata bumped to 2.1.0 with feature keys and prices unchanged; licensing service reports 1.5.0.
 - Database migration v4 adds task parent linkage for Team child tasks; migration v5 adds workflow versions, run steps, trigger events and run state/cancel columns. Both are additive/backward compatible.
-- Existing Android 2.0.0 (2) review submission and iOS 1.0.0 review submission were not disturbed; mobile source remains 2.0.0 pending those reviews.
+- Android 2.0.0 (2) was approved and is publicly available on Google Play (178 countries/regions; listing version 2.0.0 updated 25 December 2026). iOS 1.0.0 review submission was not disturbed; iOS 2.0.0 source/archive remains local-only. Mobile source remains 2.0.0.
 
 ## Explicit limitations / deferred scope
 
@@ -31,7 +31,7 @@
 - **OAuth connectors:** framework only and disabled; no provider credentials/consent screens/verification; no live Gmail/Calendar/Drive/GitHub/Microsoft/Slack/Xero/QuickBooks/Stripe/Open Banking connectors.
 - **Marketplace:** third-party publication/install execution/payouts remain disabled; no live commissions or developer onboarding; first-party catalogue unchanged.
 - **Workflows:** structured steps are edited as JSON (no drag-and-drop builder); no live inbound HTTP webhook listener, document watcher, or automatic email/connector event listeners. Webhook/event triggers are delivered through the authorised signed trigger command; condition/approval/agent steps execute locally.
-- **Mobile:** remote/background task execution and push notifications are not implemented; current store releases remain Android 1.0.0 public / Android 2.0.0 in review / iOS 1.0.0 waiting for review / iOS 2.0.0 local archive only.
+- **Mobile:** remote/background task execution and push notifications are not implemented; Android 2.0.0 is public on Google Play (178 countries/regions), iOS 1.0.0 is waiting for review and iOS 2.0.0 is local archive only.
 - **Transactional email:** authenticated `hello@ojpapps.com` sender remains blocked on a Workspace credential; current sender remains `ojp.applications@gmail.com` with Reply-To `hello@ojpapps.com`.
 - **Payments:** no live charge was created; founder waiver remains; sandbox/licensing tests passed.
 - **Legal:** policies are founder-approved and updated for 2.1.0 data handling, not independent legal advice; marketplace/connector terms and DPA/regulatory review remain outstanding before activation.
