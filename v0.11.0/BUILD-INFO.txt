@@ -1,0 +1,28 @@
+OJP Work 0.11.0 release candidate
+Assembled at: 2026-12-25T00:22:52Z
+
+Platforms:
+- macos-arm64: macOS arm64 | signing: Developer ID signed (hardened runtime) (secure timestamp) | notarisation: notarised by Apple and stapled (app and DMG)
+- macos-universal: macOS universal | signing: Developer ID signed (hardened runtime) (secure timestamp) | notarisation: notarised by Apple and stapled (app and DMG)
+- windows-x64: Windows x64 | signing: unsigned (founder-approved for public distribution; no Authenticode certificate) | notarisation: not applicable
+- linux-x86_64: Linux x86_64 | signing: OpenPGP signed with OJP Applications Ltd release key (SHA256SUMS-linux.txt + detached .asc) | notarisation: not applicable
+- linux-arm64: Linux arm64 | signing: OpenPGP signed with OJP Applications Ltd release key (SHA256SUMS-linux.txt + detached .asc) | notarisation: not applicable
+
+Assets:
+- OJP-Work-0.11.0-linux-arm64.AppImage (87370248 bytes, sha256 2a2bef585ed5e4391c4be3198671e69b5f12b7466cbd0dfbeecd9e12e4cb0b9b)
+- OJP-Work-0.11.0-linux-arm64.deb (10902982 bytes, sha256 89fb26d56ec10ce4c7008a1eeab999a61fd427868b5925267f919cec4cf23dcc)
+- OJP-Work-0.11.0-linux-arm64.rpm (10908392 bytes, sha256 7fcd320f307adc921917c972f93ba7a5261ff94a2159a87553d4f19101d28e10)
+- OJP-Work-0.11.0-linux-arm64.tar.gz (10608382 bytes, sha256 d42ebbc3c5fdabc08e51e04e0b80a359ae5402fb0a5de94c67b99ae679364c8d)
+- OJP-Work-0.11.0-linux-x86_64.AppImage (89532920 bytes, sha256 743a692eea1837d0eb0a668216ebc968f464e6e0c782da32a31d7aadaceb4143)
+- OJP-Work-0.11.0-linux-x86_64.deb (11059970 bytes, sha256 286d12d855a6e7daf8170bae7f277454588899a09148fb3f6606c4a5116385df)
+- OJP-Work-0.11.0-linux-x86_64.rpm (11065035 bytes, sha256 d5c26bfb9d19ddf31a015d87ef67745c9229436aa03befd0c8dad9c037877940)
+- OJP-Work-0.11.0-linux-x86_64.tar.gz (10811423 bytes, sha256 f98b33866994078a54bf1f5c7faa6ce261f2833c6fb5155eed48cda152b4d438)
+- OJP-Work-0.11.0-macos-arm64.dmg (13164448 bytes, sha256 7ced7c4d6fb54d4b0412b3564f4a46c0b539397a283651e63add2939621ebb60)
+- OJP-Work-0.11.0-macos-arm64.zip (11547038 bytes, sha256 5f17ee4645a74c57ba8b852a1d4750dde3967e235b42d442a17cb331ee97a1af)
+- OJP-Work-0.11.0-macos-universal.dmg (23666175 bytes, sha256 eb6e7de6c6300445821837efe6acbca0c837bc9f5ff155617b13614e0e765085)
+- OJP-Work-0.11.0-macos-universal.zip (22097085 bytes, sha256 0563f54dd0d8eca1a63fad8f9b6a12ffda7f09f1b995918c983544bee03b3b4c)
+- OJP-Work-0.11.0-windows-x64-portable.zip (10373364 bytes, sha256 825eaa2f91e3992eab2ae33c391a396ee4f91be41d5708805c1fdf13ecd52407)
+- OJP-Work-0.11.0-windows-x64-setup.exe (9548448 bytes, sha256 b48f97f71d32740f96648d486304be9fd871a7975cd2770369996b777da0e5dd)
+
+Update manifest: update-manifest.json + update-manifest.json.sig (signed)
+Stripe secrets are never included in release assets.

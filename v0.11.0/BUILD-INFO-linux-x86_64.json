@@ -1,0 +1,24 @@
+{
+  "product": "OJP Work",
+  "version": "0.11.0",
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "bundle_label": "linux-x86_64",
+  "bundles_built": [
+    "appimage",
+    "deb",
+    "rpm"
+  ],
+  "signing_status": "OpenPGP signed with OJP Applications Ltd release key (SHA256SUMS-linux.txt + detached .asc)",
+  "notarization_status": "not applicable",
+  "built_at": "2026-12-25T00:21:46Z",
+  "licensing_service": "https://work-licensing.ojpapps.com",
+  "update_manifest": "https://ojpapps.com/ojp-work/updates/stable.json",
+  "license_public_key_id": "ojp-work-prod-1",
+  "update_public_key_embedded": true,
+  "runtime_credential_store": "Secret Service via libsecret secret-tool (no plaintext fallback)",
+  "desktop_environments": [
+    "X11",
+    "Wayland (WebKitGTK/GTK)"
+  ]
+}

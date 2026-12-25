@@ -1,0 +1,38 @@
+{
+  "notes_url": "https://ojpapps.com/ojp-work/#release-notes",
+  "platforms": {
+    "linux-arm64": {
+      "format": "AppImage",
+      "sha256": "2a2bef585ed5e4391c4be3198671e69b5f12b7466cbd0dfbeecd9e12e4cb0b9b",
+      "size": 87370248,
+      "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v0.11.0/OJP-Work-0.11.0-linux-arm64.AppImage"
+    },
+    "linux-x64": {
+      "format": "AppImage",
+      "sha256": "743a692eea1837d0eb0a668216ebc968f464e6e0c782da32a31d7aadaceb4143",
+      "size": 89532920,
+      "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v0.11.0/OJP-Work-0.11.0-linux-x86_64.AppImage"
+    },
+    "macos-arm64": {
+      "format": "dmg",
+      "sha256": "7ced7c4d6fb54d4b0412b3564f4a46c0b539397a283651e63add2939621ebb60",
+      "size": 13164448,
+      "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v0.11.0/OJP-Work-0.11.0-macos-arm64.dmg"
+    },
+    "macos-universal": {
+      "format": "dmg",
+      "sha256": "eb6e7de6c6300445821837efe6acbca0c837bc9f5ff155617b13614e0e765085",
+      "size": 23666175,
+      "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v0.11.0/OJP-Work-0.11.0-macos-universal.dmg"
+    },
+    "windows-x64": {
+      "format": "exe",
+      "sha256": "b48f97f71d32740f96648d486304be9fd871a7975cd2770369996b777da0e5dd",
+      "size": 9548448,
+      "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v0.11.0/OJP-Work-0.11.0-windows-x64-setup.exe"
+    }
+  },
+  "published_at": "2026-12-25T00:22:50Z",
+  "schema": 1,
+  "version": "0.11.0"
+}
