@@ -1,0 +1,38 @@
+{
+  "notes_url": "https://ojpapps.com/ojp-work/#release-notes",
+  "platforms": {
+    "linux-arm64": {
+      "format": "AppImage",
+      "sha256": "a301c8132f3d8a09563f91c93de42af53230ec4033400bdf23a406e1590a04a8",
+      "size": 88349192,
+      "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v2.2.0/OJP-Work-2.2.0-linux-arm64.AppImage"
+    },
+    "linux-x64": {
+      "format": "AppImage",
+      "sha256": "ce83ea3a7e8e0d27c3a246ea685bcc33d9aafa5d7a593c5944595ed4949a234e",
+      "size": 90565112,
+      "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v2.2.0/OJP-Work-2.2.0-linux-x86_64.AppImage"
+    },
+    "macos-arm64": {
+      "format": "dmg",
+      "sha256": "8ddc9d8c7731b1ff77c3308e2ad459e56260e269bf5646852da974411b91b021",
+      "size": 14239023,
+      "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v2.2.0/OJP-Work-2.2.0-macos-arm64.dmg"
+    },
+    "macos-universal": {
+      "format": "dmg",
+      "sha256": "693778108d75767d7701210e34cdadf2aa219d35346f092816798cc6ef8582c6",
+      "size": 25970394,
+      "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v2.2.0/OJP-Work-2.2.0-macos-universal.dmg"
+    },
+    "windows-x64": {
+      "format": "exe",
+      "sha256": "ea6ea2f4ec2a4c6f869a7a6cdecfa85549f030704e26d92acfc0212ce0f28589",
+      "size": 10667019,
+      "url": "https://github.com/obinnajohnphill/ojp-work-releases/releases/download/v2.2.0/OJP-Work-2.2.0-windows-x64-setup.exe"
+    }
+  },
+  "published_at": "2026-12-25T19:58:20Z",
+  "schema": 1,
+  "version": "2.2.0"
+}

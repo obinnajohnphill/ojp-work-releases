@@ -1,0 +1,12 @@
+Product: OJP Work 2.2.0
+Platform: Linux (x86_64)
+Bundles: appimage, deb, rpm (plus portable tar.gz)
+Signing: OpenPGP signed with OJP Applications Ltd release key (SHA256SUMS-linux.txt + detached .asc)
+Notarisation: not applicable
+Built at: 2026-12-25T19:57:15Z
+Licensing service (production): https://work-licensing.ojpapps.com
+Licence public key: ojp-work-prod-1 (production key embedded)
+Update manifest: https://ojpapps.com/ojp-work/updates/stable.json (Ed25519 public key embedded)
+Credential store: libsecret-tools / Secret Service (no plaintext fallback)
+Desktop: X11 and Wayland via WebKitGTK/GTK
+Stripe secrets in application: none
