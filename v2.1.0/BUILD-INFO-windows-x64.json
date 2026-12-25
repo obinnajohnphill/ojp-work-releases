@@ -1,0 +1,17 @@
+{
+  "product": "OJP Work",
+  "version": "2.1.0",
+  "platform": "Windows",
+  "architecture": "x64",
+  "bundle_label": "windows-x64",
+  "signing_status": "unsigned (founder-approved for public distribution; no Authenticode certificate)",
+  "notarization_status": "not applicable",
+  "built_at": "2026-12-25T16:22:47Z",
+  "licensing_service": "https://work-licensing.ojpapps.com",
+  "update_manifest": "https://ojpapps.com/ojp-work/updates/stable.json",
+  "license_public_key_id": "ojp-work-prod-1",
+  "update_public_key_embedded": true,
+  "runtime_credential_store": "Windows DPAPI (per-user, encrypted blobs under LOCALAPPDATA)",
+  "webview2_install_mode": "downloadBootstrapper",
+  "build_verification": "Cross-compiled with cargo-xwin on macOS from tested Rust source; native Windows Defender/tests/smoke not re-run for 2.1.0"
+}

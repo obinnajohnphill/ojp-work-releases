@@ -1,0 +1,8 @@
+f0f39b6c8fdaf98cf7f39a105e31788dfa02b7b3789928bad47d589b81bd79bb  OJP-Work-2.1.0-linux-arm64.AppImage
+cfe4d48d3f76a066af9a073a2029fa21cddc4df7c64446c66e1e920eba17c00b  OJP-Work-2.1.0-linux-arm64.deb
+03393dc42b5286b1b9410959b3956242ae5d922b6d41a722ff120a1ba783ac8e  OJP-Work-2.1.0-linux-arm64.rpm
+806cd3106dfba878207ddbd84b81d5b7aeaa5e443bb54d99e65ed257f926c0c4  OJP-Work-2.1.0-linux-arm64.tar.gz
+dff5f42268c35293e4fb8adfa4ec4dcefb3c14872bcacb0947a6c805d72cfca9  OJP-Work-2.1.0-linux-x86_64.AppImage
+1580ca33ffb30f16bed22b2dd9d4f8bb2980b2e671172be946ea38b1ea6d895e  OJP-Work-2.1.0-linux-x86_64.deb
+af131a42160610ef07382e8cb9499fa066cde07d5b1685bebf3dacfa56f7f922  OJP-Work-2.1.0-linux-x86_64.rpm
+55212b1a4f03c3ccc1e35ba8b2a34868ca51dda2a81c3166a35bd8fdc4af2851  OJP-Work-2.1.0-linux-x86_64.tar.gz
