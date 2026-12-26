@@ -7,9 +7,13 @@ permissions:
   contents: read
 
 jobs:
-  candidates:
+  candidate:
+    strategy:
+      fail-fast: false
+      matrix:
+        product: [work, ide, platform]
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Download validation candidates
@@ -21,6 +25,6 @@ jobs:
           mkdir -p candidate-downloads
           gh release download validation-candidates --repo "$GITHUB_REPOSITORY" --dir candidate-downloads --clobber
           ls -lh candidate-downloads
-      - name: Run candidate install/launch validation
+      - name: Run candidate install/launch validation (${{ matrix.product }})
         shell: pwsh
-        run: ./.github/scripts/windows-candidates.ps1
+        run: ./.github/scripts/windows-candidates.ps1 -Product ${{ matrix.product }}

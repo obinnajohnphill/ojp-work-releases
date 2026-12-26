@@ -1,3 +1,4 @@
+param([string]$Product = "all")
 $ErrorActionPreference = 'Stop'
 $Root = Join-Path $env:RUNNER_TEMP 'ojp-windows-candidates'
 $Downloads = Join-Path $Root 'downloads'
@@ -31,7 +32,8 @@ function Find-Exe($pattern, $name) {
 }
 function Install-Silent($installer) {
   Log "Installing $installer"
-  $p = Start-Process -FilePath $installer -ArgumentList '/S' -Wait -PassThru
+  $p = Start-Process -FilePath $installer -ArgumentList '/S' -PassThru
+  if (-not $p.WaitForExit(180000)) { try { $p.Kill() } catch {}; throw "Installer timed out after 180s: $installer" }
   Log "Installer exit code: $($p.ExitCode)"
   if ($p.ExitCode -ne 0) { throw "Installer failed with $($p.ExitCode): $installer" }
   Start-Sleep -Seconds 2
@@ -44,8 +46,9 @@ function Uninstall-Product($pattern) {
     if (-not (Test-Path -LiteralPath $exe)) { $exe = ($raw -split ' ')[0] }
     if (Test-Path -LiteralPath $exe) {
       Log "Uninstalling via $exe"
-      $p = Start-Process -FilePath $exe -ArgumentList '/S' -Wait -PassThru
-      Log "Uninstall exit: $($p.ExitCode)"
+      $p = Start-Process -FilePath $exe -ArgumentList '/S' -PassThru
+      if (-not $p.WaitForExit(120000)) { try { $p.Kill() } catch {}; Log 'Uninstaller timeout'; }
+      else { Log "Uninstall exit: $($p.ExitCode)" }
     }
   }
   Start-Sleep -Seconds 2
@@ -81,7 +84,7 @@ $ideSetup = Join-Path $Candidates 'OJP-IDE-Setup-1.3.1-x64.exe'
 $platformSetup = Join-Path $Candidates 'OJP-AI-Platform-Setup-1.2.0-x64.exe'
 $results = [ordered]@{ work = $null; ide = $null; aiPlatform = $null }
 
-if (Test-Path $workSetup) {
+if (($Product -eq 'all' -or $Product -eq 'work') -and (Test-Path $workSetup)) {
   Log '=== Work 2.4.1 candidate ==='
   $workData = Join-Path $env:APPDATA 'com.ojpapps.ojpwork'
   if (Test-Path $workData) { Remove-Item -Recurse -Force $workData }
@@ -126,7 +129,7 @@ print(json.dumps({'schema': schema, 'settings': settings, 'workspaces': ws}))
   }
 }
 
-if (Test-Path $ideSetup) {
+if (($Product -eq 'all' -or $Product -eq 'ide') -and (Test-Path $ideSetup)) {
   Log '=== IDE 1.3.1 candidate ==='
   Install-Silent $ideSetup
   $ideExe = Find-Exe '*OJP IDE*' 'OJP IDE.exe'
@@ -150,7 +153,7 @@ if (Test-Path $ideSetup) {
   $results.ide = @{ version = $version; registryVersion = $reg.registryVersion; registrySignature = $sigExists }
 }
 
-if (Test-Path $platformSetup) {
+if (($Product -eq 'all' -or $Product -eq 'platform') -and (Test-Path $platformSetup)) {
   Log '=== AI Platform 1.2.0 candidate ==='
   Install-Silent $platformSetup
   $pExe = Find-Exe '*OJP AI Platform*' 'OJP AI Platform.exe'
