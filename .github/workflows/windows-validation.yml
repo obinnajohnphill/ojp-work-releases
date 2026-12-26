@@ -1,0 +1,18 @@
+name: Windows release validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/windows-validation.yml'
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Environment check
+        shell: pwsh
+        run: |
+          $PSVersionTable.PSVersion
+          [System.Environment]::OSVersion.VersionString
+          (Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory
+          (Get-PSDrive C).Free
+          Write-Host "WINDOWS_RUNNER_OK"
