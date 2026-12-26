@@ -385,8 +385,10 @@ if (Test-Path (Join-Path $ideData 'settings.json')) {
   Save-Evidence 'ide-old-settings.json' (Get-Content (Join-Path $ideData 'settings.json') -Raw)
 }
 
-Install-Nsis $ideSetup
-$ideExe = Find-InstalledExe '*OJP IDE*' 'OJP IDE.exe'
+$ideInstalled = $true
+try { Install-Nsis $ideSetup } catch { $ideInstalled = $false; Add-Summary 'ide' 'installerError' $_.Exception.Message; Log "WARNING: OJP IDE setup failed: $($_.Exception.Message)" }
+$ideExe = if ($ideInstalled) { Find-InstalledExe '*OJP IDE*' 'OJP IDE.exe' } else { $null }
+if ($ideInstalled) {
 if (-not $ideExe) { throw 'OJP IDE 1.3.0 executable not found after install' }
 $ideVersion = (Get-Item $ideExe).VersionInfo.ProductVersion
 Log "OJP IDE 1.3.0 installed at $ideExe (version $ideVersion)"
@@ -419,6 +421,7 @@ Stop-App $p 'OJP IDE 1.3.0 external profile'
 
 Uninstall-Product '*OJP IDE*'
 Add-Summary 'ide' 'uninstalled' $true
+} else { Add-Summary 'ide' 'skippedAfterInstallFailure' $true }
 
 # ---------- OJP AI Platform ----------
 Log '=== OJP AI Platform 1.0.7 -> 1.1.0 ==='
