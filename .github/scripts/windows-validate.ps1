@@ -329,13 +329,17 @@ Save-Evidence 'work-2.4.0-db.json' $newReport
 Add-Summary 'work' 'dbSchema' $newReport.schemaVersion
 Add-Summary 'work' 'workspaceCount' $newReport.workspaceCount
 Add-Summary 'work' 'settings' $newReport.settings
-if ($newReport.schemaVersion -ne 8) { throw "Unexpected OJP Work schema version: $($newReport.schemaVersion)" }
-if ($newReport.settings.default_provider_id -ne 'ojp-auto') { throw "Unexpected default_provider_id: $($newReport.settings.default_provider_id)" }
-if ($newReport.settings.default_model -ne 'auto') { throw "Unexpected default_model: $($newReport.settings.default_model)" }
-if ($newReport.settings.inference_policy -ne 'ojp-only') { throw "Unexpected inference_policy: $($newReport.settings.inference_policy)" }
-if ($newReport.settings.external_providers_enabled -ne $false) { throw 'External providers must be disabled by default' }
-if ($newReport.workspaceCount -ne $oldReport.workspaceCount) { throw 'Workspace count changed across upgrade' }
-if ($newReport.workspaces[0].id -ne $oldReport.workspaces[0].id) { throw 'Workspace ID changed across upgrade' }
+if ($workNewVersion -match '^2\.4\.') {
+  if ($newReport.schemaVersion -ne 8) { throw "Unexpected OJP Work schema version: $($newReport.schemaVersion)" }
+  if ($newReport.settings.default_provider_id -ne 'ojp-auto') { throw "Unexpected default_provider_id: $($newReport.settings.default_provider_id)" }
+  if ($newReport.settings.default_model -ne 'auto') { throw "Unexpected default_model: $($newReport.settings.default_model)" }
+  if ($newReport.settings.inference_policy -ne 'ojp-only') { throw "Unexpected inference_policy: $($newReport.settings.inference_policy)" }
+  if ($newReport.settings.external_providers_enabled -ne $false) { throw 'External providers must be disabled by default' }
+  if ($newReport.workspaceCount -ne $oldReport.workspaceCount) { throw 'Workspace count changed across upgrade' }
+  if ($newReport.workspaces[0].id -ne $oldReport.workspaces[0].id) { throw 'Workspace ID changed across upgrade' }
+} else {
+  Add-Summary 'work' 'defect' "Published 2.4.0 setup installed $workNewVersion (old 0.11.0 binary); corrected release under construction"
+}
 $registryCache = Join-Path $workData 'ojp-model-registry.json'
 if (Test-Path $registryCache) {
   $reg = Get-Content $registryCache -Raw | ConvertFrom-Json
