@@ -60,8 +60,15 @@ function Find-UninstallEntries([string]$NamePattern) {
 function Find-InstalledExe([string]$NamePattern, [string]$ExeName) {
   $entries = @(Find-UninstallEntries $NamePattern)
   foreach ($entry in $entries) {
+    Log "Uninstall entry: $($entry.DisplayName) | version=$($entry.DisplayVersion) | location=$($entry.InstallLocation) | icon=$($entry.DisplayIcon)"
     $candidates = @()
-    if ($entry.InstallLocation) { $candidates += (Join-Path $entry.InstallLocation $ExeName) }
+    if ($entry.InstallLocation) {
+      $location = $entry.InstallLocation.Trim().Trim('"').TrimEnd('\')
+      if ($location -match '^[A-Za-z]:') {
+        try { $candidates += (Join-Path $location $ExeName) } catch { Log "Join-Path warning: $($_.Exception.Message)" }
+        $candidates += (Join-Path $location (Join-Path 'resources' $ExeName))
+      }
+    }
     if ($entry.DisplayIcon) {
       $icon = ($entry.DisplayIcon -replace '^"', '' -replace '",.*$', '').Trim()
       $candidates += $icon
