@@ -40,7 +40,7 @@ jobs:
           ojp-model --version
           ojp-model doctor --json | tee /tmp/doctor.json
           ojp-model download iq2_m --json | tee /tmp/download.json
-          ojp-model verify --model iq2_m --full-hash --json | tee /tmp/verify.json
+          ojp-model verify iq2_m --full --json | tee /tmp/verify.json
       - name: Native 30B inference smoke (CPU-only)
         run: |
           set -euo pipefail
