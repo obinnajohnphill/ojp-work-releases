@@ -1,5 +1,23 @@
 # OJP Work Releases
 
+Public release artefacts for OJP Work (macOS, Windows, Linux) from OJP Applications Ltd.
+
+## Latest desktop release: OJP Work 2.4.1 (26 December 2026)
+
+OJP Work 2.4.1 corrects the 2.4.0 Windows setup packaging defect (2.4.0 setup
+contained a stale 0.11.0 installer) and embeds signed OJP ecosystem registry
+**2026.12.26.2**. Desktop 2.4.1 is published for macOS arm64/Universal (Developer
+ID signed, notarised, stapled), Linux x86_64/ARM64 (OpenPGP signed, smoke-tested)
+and Windows x64 (unsigned founder-approved NSIS installer, native Windows
+validation). Mobile 2.4.0 Android (versionCode 4) is published on Google Play;
+iOS 2.4.0 build 5 remains WAITING_FOR_REVIEW and is not public.
+
+- Release: https://github.com/obinnajohnphill/ojp-work-releases/releases/tag/v2.4.1
+- Signed update feed: https://ojpapps.com/ojp-work/updates/stable.json
+- 2.4.0 remains immutable for audit; users should upgrade to 2.4.1.
+
+## Previous release: OJP Work 2.4.0 — OJP Sovereign AI Ecosystem
+
 Distribution repository for **OJP Work 2.4.0** by OJP Applications Ltd.
 
 **Status: PUBLIC RELEASE — 26 December 2026 UTC.** macOS, Windows x64 and Linux packages are published with SHA-256 checksums, signatures and a signed update manifest. Product page: <https://ojpapps.com/ojp-work/>. Signed update feed: <https://ojpapps.com/ojp-work/updates/stable.json> (signature: `stable.json.sig`).

@@ -1,0 +1,12 @@
+Product: OJP Work 2.4.1
+Build date: 26 December 2026 UTC
+Source code commit: 8376dfd3f9d0f4d438f5292b79ccfdf3a2ea9359 (docs follow-ups 81e1bc7)
+Platforms: macOS 11+ arm64 and Universal (x86_64+arm64), Windows 10/11 x64, Linux x86_64 and ARM64
+Artefacts: 14 verified installers/archives; SHA-256 manifests; OpenPGP Linux signatures; Ed25519 signed 5-platform update manifest; SPDX SBOM.
+Signing:
+- macOS: Developer ID Application signed, hardened runtime, Apple notarised and stapled; Gatekeeper accepted.
+- Windows: unsigned founder-approved; corrected NSIS installer verified natively on Windows (installer/PE version 2.4.1).
+- Linux: OpenPGP signed/verified with OJP release key (fingerprint ECD39471972E02C97FA953C9795F4FCD02840395).
+Update feed: https://ojpapps.com/ojp-work/updates/stable.json
+Licensing service: https://work-licensing.ojpapps.com
+Legal review: founder-approved policies only; independent legal/tax review outstanding (see LEGAL_TAX_READINESS_CHECKLIST.md).
