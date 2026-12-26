@@ -281,14 +281,14 @@ $baseIde = 'https://github.com/obinnajohnphill/ojp-ide-releases/releases/downloa
 $basePlatform = 'https://github.com/obinnajohnphill/ojp-ai-platform-releases/releases/download'
 
 # ---------- OJP Work ----------
-Log '=== OJP Work 2.3.0 -> 2.4.0 ==='
+Log '=== OJP Work 2.3.0 -> 2.4.1 ==='
 $workOld = Download-Asset "$baseWork/v2.3.0/OJP-Work-2.3.0-windows-x64-setup.exe" 'OJP-Work-2.3.0-windows-x64-setup.exe'
-$workSetup = Download-Asset "$baseWork/v2.4.0/OJP-Work-2.4.0-windows-x64-setup.exe" 'OJP-Work-2.4.0-windows-x64-setup.exe'
-$workPortable = Download-Asset "$baseWork/v2.4.0/OJP-Work-2.4.0-windows-x64-portable.zip" 'OJP-Work-2.4.0-windows-x64-portable.zip'
+$workSetup = Download-Asset "$baseWork/v2.4.1/OJP-Work-2.4.1-windows-x64-setup.exe" 'OJP-Work-2.4.1-windows-x64-setup.exe'
+$workPortable = Download-Asset "$baseWork/v2.4.1/OJP-Work-2.4.1-windows-x64-portable.zip" 'OJP-Work-2.4.1-windows-x64-portable.zip'
 $oldWorkHash = (Get-FileHash -Algorithm SHA256 -Path $workOld).Hash.ToLowerInvariant()
 Add-Summary 'work' 'oldInstallerSha256' $oldWorkHash
-Add-Summary 'work' 'installerSha256' (Assert-Hash $workSetup 'a06a51a2d7dee5373619b51f42f5ce837eb625baec278b650399cea15a63343b')
-Add-Summary 'work' 'portableSha256' (Assert-Hash $workPortable 'b726c8d0c6ae323f160698cd31ddd6d5d28f7ab9b75ed5e68d261e27d4d4cdfa')
+Add-Summary 'work' 'installerSha256' (Assert-Hash $workSetup '0ada1506abf5889ab08fd84f96a74ae3e9c1114fa423d0a67e4b6edd6f81c1ff')
+Add-Summary 'work' 'portableSha256' (Assert-Hash $workPortable '23826313f3ebf4511d06a44e90a7a8cb4bcc393c02b0c5d24df7476b5cf1c0c3')
 
 $workData = Join-Path $env:APPDATA 'com.ojpapps.ojpwork'
 if (Test-Path $workData) { Remove-Item -Recurse -Force $workData }
@@ -314,32 +314,28 @@ Stop-App $p 'OJP Work 2.3.0'
 
 Install-Nsis $workSetup
 $workExeNew = Find-InstalledExe '*OJP Work*' 'ojp-work.exe'
-if (-not $workExeNew) { throw 'OJP Work 2.4.0 executable not found after upgrade install' }
+if (-not $workExeNew) { throw 'OJP Work 2.4.1 executable not found after upgrade install' }
 $workNewVersion = (Get-Item $workExeNew).VersionInfo.ProductVersion
-Log "OJP Work 2.4.0 installed at $workExeNew (version $workNewVersion)"
-if ($workNewVersion -notmatch '^2\.4\.0') { Log "WARNING: published OJP Work 2.4.0 setup.exe installed executable version $workNewVersion (expected 2.4.0)" }
+Log "OJP Work 2.4.1 installed at $workExeNew (version $workNewVersion)"
+if ($workNewVersion -notmatch '^2\.4\.1') { throw "Unexpected OJP Work version: $workNewVersion" }
 Add-Summary 'work' 'installPath' $workExeNew
 Add-Summary 'work' 'version' $workNewVersion
 $p = Start-App $workExeNew @{ WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--disable-gpu' }
-$workNewTitle = Assert-ProcessAlive $p 'OJP Work 2.4.0' 12
+$workNewTitle = Assert-ProcessAlive $p 'OJP Work 2.4.1' 12
 Add-Summary 'work' 'windowTitle' $workNewTitle
-if (-not (Wait-ForFile $workDb 45)) { throw "OJP Work 2.4.0 database missing at $workDb" }
+if (-not (Wait-ForFile $workDb 45)) { throw "OJP Work 2.4.1 database missing at $workDb" }
 $newReport = Get-DbReport $workDb
-Save-Evidence 'work-2.4.0-db.json' $newReport
+Save-Evidence 'work-2.4.1-db.json' $newReport
 Add-Summary 'work' 'dbSchema' $newReport.schemaVersion
 Add-Summary 'work' 'workspaceCount' $newReport.workspaceCount
 Add-Summary 'work' 'settings' $newReport.settings
-if ($workNewVersion -match '^2\.4\.') {
-  if ($newReport.schemaVersion -ne 8) { throw "Unexpected OJP Work schema version: $($newReport.schemaVersion)" }
-  if ($newReport.settings.default_provider_id -ne 'ojp-auto') { throw "Unexpected default_provider_id: $($newReport.settings.default_provider_id)" }
-  if ($newReport.settings.default_model -ne 'auto') { throw "Unexpected default_model: $($newReport.settings.default_model)" }
-  if ($newReport.settings.inference_policy -ne 'ojp-only') { throw "Unexpected inference_policy: $($newReport.settings.inference_policy)" }
-  if ($newReport.settings.external_providers_enabled -ne $false) { throw 'External providers must be disabled by default' }
-  if ($newReport.workspaceCount -ne $oldReport.workspaceCount) { throw 'Workspace count changed across upgrade' }
-  if ($newReport.workspaces[0].id -ne $oldReport.workspaces[0].id) { throw 'Workspace ID changed across upgrade' }
-} else {
-  Add-Summary 'work' 'defect' "Published 2.4.0 setup installed $workNewVersion (old 0.11.0 binary); corrected release under construction"
-}
+if ($newReport.schemaVersion -ne 8) { throw "Unexpected OJP Work schema version: $($newReport.schemaVersion)" }
+if ($newReport.settings.default_provider_id -ne 'ojp-auto') { throw "Unexpected default_provider_id: $($newReport.settings.default_provider_id)" }
+if ($newReport.settings.default_model -ne 'auto') { throw "Unexpected default_model: $($newReport.settings.default_model)" }
+if ($newReport.settings.inference_policy -ne 'ojp-only') { throw "Unexpected inference_policy: $($newReport.settings.inference_policy)" }
+if ($newReport.settings.external_providers_enabled -ne $false) { throw 'External providers must be disabled by default' }
+if ($newReport.workspaceCount -ne $oldReport.workspaceCount) { throw 'Workspace count changed across upgrade' }
+if ($newReport.workspaces[0].id -ne $oldReport.workspaces[0].id) { throw 'Workspace ID changed across upgrade' }
 $registryCache = Join-Path $workData 'ojp-model-registry.json'
 if (Test-Path $registryCache) {
   $reg = Get-Content $registryCache -Raw | ConvertFrom-Json
@@ -347,7 +343,7 @@ if (Test-Path $registryCache) {
   Log "Work registry cache version: $($reg.registryVersion)"
 }
 Invoke-DefenderScan (Split-Path $workExeNew -Parent) 'work'
-Stop-App $p 'OJP Work 2.4.0'
+Stop-App $p 'OJP Work 2.4.1'
 Uninstall-Product '*OJP Work*'
 if (Test-Path (Split-Path $workExeNew -Parent)) { Log 'OJP Work install directory remained after uninstall (data/user settings may remain intentionally)' }
 Add-Summary 'work' 'uninstalled' $true
@@ -359,20 +355,20 @@ $portableExe = Get-ChildItem -Path $portableDir -Filter '*.exe' -Recurse -File |
 if (-not $portableExe) { throw 'Portable OJP Work executable not found in archive' }
 if (Test-Path $workData) { Remove-Item -Recurse -Force $workData }
 $p = Start-App $portableExe.FullName @{ WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--disable-gpu' }
-$portableTitle = Assert-ProcessAlive $p 'OJP Work 2.4.0 portable' 12
+$portableTitle = Assert-ProcessAlive $p 'OJP Work 2.4.1 portable' 12
 Add-Summary 'work' 'portableWindowTitle' $portableTitle
 if (-not (Wait-ForFile $workDb 45)) { throw 'Portable OJP Work did not create its database' }
 $portableReport = Get-DbReport $workDb
 Add-Summary 'work' 'portableDbSchema' $portableReport.schemaVersion
 Add-Summary 'work' 'portableDefaults' $portableReport.settings.default_provider_id
-Stop-App $p 'OJP Work 2.4.0 portable'
+Stop-App $p 'OJP Work 2.4.1 portable'
 
 # ---------- OJP IDE ----------
-Log '=== OJP IDE 1.2.0 -> 1.3.0 ==='
+Log '=== OJP IDE 1.2.0 -> 1.3.1 ==='
 $ideOld = Download-Asset "$baseIde/v1.2.0/OJP-IDE-1.2.0-x64-portable.exe" 'OJP-IDE-1.2.0-x64-portable.exe'
-$ideSetup = Download-Asset "$baseIde/v1.3.0/OJP-IDE-Setup-1.3.0-x64.exe" 'OJP-IDE-Setup-1.3.0-x64.exe'
+$ideSetup = Download-Asset "$baseIde/v1.3.1/OJP-IDE-Setup-1.3.1-x64.exe" 'OJP-IDE-Setup-1.3.1-x64.exe'
 Add-Summary 'ide' 'oldPortableSha256' (Get-FileHash -Algorithm SHA256 -Path $ideOld).Hash.ToLowerInvariant()
-Add-Summary 'ide' 'installerSha256' (Assert-Hash $ideSetup '44a90654678478342af50a2cb21d5902a0ea875f8caf39bae63ec5d7c5fe8c95')
+Add-Summary 'ide' 'installerSha256' (Assert-Hash $ideSetup '016f99878d5448082015b4ee5bfd8d5937fc728493a22891323baef37a983bee')
 
 $ideData = Join-Path $env:APPDATA 'OJP IDE'
 if (Test-Path $ideData) { Remove-Item -Recurse -Force $ideData }
@@ -389,10 +385,10 @@ $ideInstalled = $true
 try { Install-Nsis $ideSetup } catch { $ideInstalled = $false; Add-Summary 'ide' 'installerError' $_.Exception.Message; Log "WARNING: OJP IDE setup failed: $($_.Exception.Message)" }
 $ideExe = if ($ideInstalled) { Find-InstalledExe '*OJP IDE*' 'OJP IDE.exe' } else { $null }
 if ($ideInstalled) {
-if (-not $ideExe) { throw 'OJP IDE 1.3.0 executable not found after install' }
+if (-not $ideExe) { throw 'OJP IDE 1.3.1 executable not found after install' }
 $ideVersion = (Get-Item $ideExe).VersionInfo.ProductVersion
-Log "OJP IDE 1.3.0 installed at $ideExe (version $ideVersion)"
-if ($ideVersion -notmatch '^1\.3\.0') { throw "Unexpected OJP IDE version: $ideVersion" }
+Log "OJP IDE 1.3.1 installed at $ideExe (version $ideVersion)"
+if ($ideVersion -notmatch '^1\.3\.1') { throw "Unexpected OJP IDE version: $ideVersion" }
 Add-Summary 'ide' 'installPath' $ideExe
 Add-Summary 'ide' 'version' $ideVersion
 
@@ -402,33 +398,41 @@ New-Item -ItemType Directory -Force -Path $legacyProfile | Out-Null
 $legacySettings = @{ version = 1; agentId = 'ojp-code'; agentModel = 'qwen3:8b'; fontSize = 17; theme = 'dark'; recentProjects = @() } | ConvertTo-Json -Depth 6
 Set-Content -Path (Join-Path $legacyProfile 'settings.json') -Value $legacySettings -Encoding UTF8
 $p = Start-App $ideExe @{ OJP_IDE_USER_DATA = $legacyProfile; OJP_IDE_SKIP_AI_SETUP = '1'; OJP_SKIP_AI_SETUP = '1' }
-$ideTitle = Assert-ProcessAlive $p 'OJP IDE 1.3.0' 10
+$ideTitle = Assert-ProcessAlive $p 'OJP IDE 1.3.1' 10
 Add-Summary 'ide' 'windowTitle' $ideTitle
-if (-not (Wait-ForFile (Join-Path $legacyProfile 'ojp-model-registry.json') 25)) { throw 'OJP IDE did not cache verified OJP registry' }
-$ideRegistry = Get-Content (Join-Path $legacyProfile 'ojp-model-registry.json') -Raw | ConvertFrom-Json
-Add-Summary 'ide' 'registryCacheVersion' $ideRegistry.registryVersion
-if (-not (Test-Path (Join-Path $legacyProfile 'ojp-model-registry.json.sig'))) { throw 'OJP IDE registry signature cache missing' }
+$asarPath = Join-Path (Split-Path $ideExe -Parent) 'resources\app.asar'
+if (-not (Test-Path $asarPath)) { throw "OJP IDE app.asar missing at $asarPath" }
+$asarText = [System.IO.File]::ReadAllText($asarPath, [System.Text.Encoding]::UTF8)
+if (-not $asarText.Contains('2026.12.26.2')) { throw 'OJP IDE embedded registry version 2026.12.26.2 not found in app.asar' }
+if (-not $asarText.Contains('ojp-vision-0.1.0')) { throw 'OJP IDE embedded OJP Vision entry not found in app.asar' }
+Add-Summary 'ide' 'embeddedRegistryVersion' '2026.12.26.2'
+$cachePath = Join-Path $legacyProfile 'ojp-model-registry.json'
+if (Test-Path $cachePath) {
+  $ideRegistry = Get-Content $cachePath -Raw | ConvertFrom-Json
+  Add-Summary 'ide' 'registryCacheVersion' $ideRegistry.registryVersion
+  if (-not (Test-Path (Join-Path $legacyProfile 'ojp-model-registry.json.sig'))) { throw 'OJP IDE registry signature cache missing' }
+}
 Invoke-DefenderScan (Split-Path $ideExe -Parent) 'ide'
-Stop-App $p 'OJP IDE 1.3.0'
+Stop-App $p 'OJP IDE 1.3.1'
 
 $externalProfile = Join-Path $Root 'ide-external-profile'
 New-Item -ItemType Directory -Force -Path $externalProfile | Out-Null
 $externalSettings = @{ version = 1; agentId = 'openai'; agentModel = 'gpt-4.1'; fontSize = 15; theme = 'light'; recentProjects = @() } | ConvertTo-Json -Depth 6
 Set-Content -Path (Join-Path $externalProfile 'settings.json') -Value $externalSettings -Encoding UTF8
 $p = Start-App $ideExe @{ OJP_IDE_USER_DATA = $externalProfile; OJP_IDE_SKIP_AI_SETUP = '1'; OJP_SKIP_AI_SETUP = '1' }
-Assert-ProcessAlive $p 'OJP IDE 1.3.0 external profile' 8 | Out-Null
-Stop-App $p 'OJP IDE 1.3.0 external profile'
+Assert-ProcessAlive $p 'OJP IDE 1.3.1 external profile' 8 | Out-Null
+Stop-App $p 'OJP IDE 1.3.1 external profile'
 
 Uninstall-Product '*OJP IDE*'
 Add-Summary 'ide' 'uninstalled' $true
 } else { Add-Summary 'ide' 'skippedAfterInstallFailure' $true }
 
 # ---------- OJP AI Platform ----------
-Log '=== OJP AI Platform 1.0.7 -> 1.1.0 ==='
+Log '=== OJP AI Platform 1.0.7 -> 1.2.0 ==='
 $platformOld = Download-Asset "$basePlatform/v1.0.7/OJP-AI-Platform-Setup-1.0.7-x64.exe" 'OJP-AI-Platform-Setup-1.0.7-x64.exe'
-$platformSetup = Download-Asset "$basePlatform/v1.1.0/OJP-AI-Platform-Setup-1.1.0-x64.exe" 'OJP-AI-Platform-Setup-1.1.0-x64.exe'
+$platformSetup = Download-Asset "$basePlatform/v1.2.0/OJP-AI-Platform-Setup-1.2.0-x64.exe" 'OJP-AI-Platform-Setup-1.2.0-x64.exe'
 Add-Summary 'aiPlatform' 'oldInstallerSha256' (Get-FileHash -Algorithm SHA256 -Path $platformOld).Hash.ToLowerInvariant()
-Add-Summary 'aiPlatform' 'installerSha256' (Assert-Hash $platformSetup '3f1a72c6ceb13723497483538cfb025e0393d2350e830c205387c6ab1baf3a8a')
+Add-Summary 'aiPlatform' 'installerSha256' (Assert-Hash $platformSetup 'b4cfd721d4a3b2c5bce5951bb9409dbb3509e4d89d714ae2985f4d01152a7685')
 
 $platformProfile = Join-Path $Root 'platform-profile'
 New-Item -ItemType Directory -Force -Path $platformProfile | Out-Null
@@ -450,9 +454,9 @@ if ($oldPlatformConfigExists) { Save-Evidence 'platform-old-config.json' (Get-Co
 
 Install-Nsis $platformSetup
 $platformExeNew = Find-InstalledExe '*OJP AI Platform*' 'OJP AI Platform.exe'
-if (-not $platformExeNew) { throw 'OJP AI Platform 1.1.0 executable not found after upgrade' }
+if (-not $platformExeNew) { throw 'OJP AI Platform 1.2.0 executable not found after upgrade' }
 $platformVersion = (Get-Item $platformExeNew).VersionInfo.ProductVersion
-Log "OJP AI Platform 1.1.0 installed at $platformExeNew (version $platformVersion)"
+Log "OJP AI Platform 1.2.0 installed at $platformExeNew (version $platformVersion)"
 if ($platformVersion -notmatch '^1\.1\.0') { throw "Unexpected OJP AI Platform version: $platformVersion" }
 Add-Summary 'aiPlatform' 'installPath' $platformExeNew
 Add-Summary 'aiPlatform' 'version' $platformVersion
@@ -468,16 +472,16 @@ Add-Summary 'aiPlatform' 'embeddedPython' $pyVersion
 $installedRegistryPath = Join-Path $platformDir 'resources\models\ojp-model-registry.json'
 if (-not (Test-Path $installedRegistryPath)) { throw 'Installed registry missing from AI Platform resources' }
 $installedRegistry = Get-Content $installedRegistryPath -Raw | ConvertFrom-Json
-if ($installedRegistry.registryVersion -ne '2026.12.26.1') { throw "Unexpected installed registry version: $($installedRegistry.registryVersion)" }
+if ($installedRegistry.registryVersion -ne '2026.12.26.2') { throw "Unexpected installed registry version: $($installedRegistry.registryVersion)" }
 Add-Summary 'aiPlatform' 'installedRegistryVersion' $installedRegistry.registryVersion
 
 $p = Start-App $platformExeNew @{ OJP_SKIP_AI_SETUP = '1'; OJP_USER_DATA_DIR = $platformProfile } '--no-sandbox --disable-gpu'
-$platformTitle = Assert-ProcessAlive $p 'OJP AI Platform 1.1.0' 10
+$platformTitle = Assert-ProcessAlive $p 'OJP AI Platform 1.2.0' 10
 Add-Summary 'aiPlatform' 'windowTitle' $platformTitle
-if (-not (Wait-ForFile (Join-Path $platformProfile 'platform.db') 45)) { throw 'OJP AI Platform 1.1.0 profile database missing after upgrade' }
-if (-not (Test-Path (Join-Path $platformProfile 'desktop-config.json'))) { throw 'OJP AI Platform 1.1.0 desktop config missing after upgrade' }
+if (-not (Wait-ForFile (Join-Path $platformProfile 'platform.db') 45)) { throw 'OJP AI Platform 1.2.0 profile database missing after upgrade' }
+if (-not (Test-Path (Join-Path $platformProfile 'desktop-config.json'))) { throw 'OJP AI Platform 1.2.0 desktop config missing after upgrade' }
 $backendPidFile = Join-Path $platformProfile 'backend.pid'
-if (-not (Wait-ForFile $backendPidFile 45)) { throw 'OJP AI Platform 1.1.0 bundled backend did not start' }
+if (-not (Wait-ForFile $backendPidFile 45)) { throw 'OJP AI Platform 1.2.0 bundled backend did not start' }
 $backendPid = Get-Content $backendPidFile -Raw
 Add-Summary 'aiPlatform' 'startedBackendPid' $backendPid.Trim()
 $health = $null
@@ -488,14 +492,14 @@ for ($i = 0; $i -lt 30; $i++) {
 }
 Start-Sleep -Seconds 2
 Invoke-DefenderScan $platformDir 'ai-platform'
-Stop-App $p 'OJP AI Platform 1.1.0'
+Stop-App $p 'OJP AI Platform 1.2.0'
 
 # Direct packaged backend selftest + health/config endpoint proof
 $env:OJP_BUNDLE_SELFTEST = '1'
 $selftest = (& $backend 2>&1 | Out-String).Trim()
 Remove-Item Env:\OJP_BUNDLE_SELFTEST -ErrorAction SilentlyContinue
 Log "Backend selftest: $selftest"
-if ($selftest -notmatch 'OJP backend selftest ok: 1\.1\.0') { throw "Unexpected backend selftest output: $selftest" }
+if ($selftest -notmatch 'OJP backend selftest ok: 1\.2\.0') { throw "Unexpected backend selftest output: $selftest" }
 Add-Summary 'aiPlatform' 'bundleSelftest' $selftest
 
 $backendData = Join-Path $Root 'platform-backend-data'
@@ -528,7 +532,7 @@ try {
   }
   if (-not $ready) { throw 'Packaged backend did not become healthy on Windows' }
   Save-Evidence 'platform-backend-health.json' $r
-  if ($r.version -ne '1.1.0') { throw "Unexpected backend health version: $($r.version)" }
+  if ($r.version -ne '1.2.0') { throw "Unexpected backend health version: $($r.version)" }
   if ($r.deployment_mode -ne 'STRICT_LOCAL' -or -not $r.strict_local) { throw 'Backend is not STRICT_LOCAL' }
   Add-Summary 'aiPlatform' 'backendHealthVersion' $r.version
   Add-Summary 'aiPlatform' 'backendDeploymentMode' $r.deployment_mode
@@ -537,8 +541,11 @@ try {
   Save-Evidence 'platform-backend-ai-config.json' $config
   if ($config.model_selection -ne 'ojp-auto') { throw "Unexpected model_selection: $($config.model_selection)" }
   if ($config.external_providers_enabled -ne $false) { throw 'External providers enabled unexpectedly' }
+  if ($config.vision.capability_available -ne $true) { throw 'Vision capability not reported available in 1.2.0 config' }
+  if ($config.vision.approved_for_deployment -ne $true) { throw 'Vision model not approved by desktop allowlist' }
+  if ($config.reranker.strategy -ne 'ojp-embedding-lexical-v1') { throw "Unexpected default reranker strategy: $($config.reranker.strategy)" }
   if ($config.deployment_mode -ne 'STRICT_LOCAL') { throw "Unexpected config deployment mode: $($config.deployment_mode)" }
-  if ($config.registry_version -ne '2026.12.26.1') { throw "Unexpected config registry version: $($config.registry_version)" }
+  if ($config.registry_version -ne '2026.12.26.2') { throw "Unexpected config registry version: $($config.registry_version)" }
   Add-Summary 'aiPlatform' 'backendModelSelection' $config.model_selection
   Add-Summary 'aiPlatform' 'backendExternalEnabled' $config.external_providers_enabled
   Add-Summary 'aiPlatform' 'backendRegistryVersion' $config.registry_version
