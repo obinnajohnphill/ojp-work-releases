@@ -1,18 +1,29 @@
 name: Windows release validation
+
 on:
   workflow_dispatch:
   push:
     paths:
       - '.github/workflows/windows-validation.yml'
+      - '.github/scripts/windows-validate.ps1'
+
+permissions:
+  contents: read
+
 jobs:
   windows:
+    name: Native Windows x64 release validation
     runs-on: windows-latest
+    timeout-minutes: 60
     steps:
-      - name: Environment check
+      - uses: actions/checkout@v4
+      - name: Native Windows validation of public artefacts
         shell: pwsh
-        run: |
-          $PSVersionTable.PSVersion
-          [System.Environment]::OSVersion.VersionString
-          (Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory
-          (Get-PSDrive C).Free
-          Write-Host "WINDOWS_RUNNER_OK"
+        run: ./.github/scripts/windows-validate.ps1
+      - name: Upload validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-validation-evidence
+          path: validation-evidence/**
+          if-no-files-found: warn
