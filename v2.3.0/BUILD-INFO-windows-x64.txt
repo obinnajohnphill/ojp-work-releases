@@ -1,0 +1,11 @@
+Product: OJP Work 2.3.0
+Platform: Windows (x64)
+Signing: unsigned (founder-approved for public distribution; no Authenticode certificate)
+Notarisation: not applicable
+Built at: 2026-12-25T23:49:26Z
+Licensing service (production): https://work-licensing.ojpapps.com
+Licence public key: ojp-work-prod-1 (production key embedded)
+Update manifest: https://ojpapps.com/ojp-work/updates/stable.json (Ed25519 public key embedded)
+Stripe secrets in application: none
+Third-party notices: THIRD_PARTY_NOTICES.md
+Build verification: Cross-compiled with cargo-xwin on macOS from tested Rust source; native Windows Defender/tests/smoke not re-run for 2.3.0

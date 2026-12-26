@@ -1,0 +1,28 @@
+OJP Work 2.3.0 — linux-arm64
+Built by OJP Applications Ltd on native Linux.
+
+Files:
+  OJP-Work-2.3.0-linux-arm64.AppImage
+  OJP-Work-2.3.0-linux-arm64.deb
+  OJP-Work-2.3.0-linux-arm64.rpm
+  OJP-Work-2.3.0-linux-arm64.tar.gz
+  SHA256SUMS                      SHA-256 checksums (all artefacts)
+  BUILD-INFO.txt                 Build and dependency summary
+
+Install:
+  AppImage: chmod +x OJP-Work-2.3.0-linux-arm64.AppImage && ./OJP-Work-2.3.0-linux-arm64.AppImage
+  Debian/Ubuntu: sudo apt install ./OJP-Work-2.3.0-linux-arm64.deb
+  Fedora/RHEL:   sudo dnf install ./OJP-Work-2.3.0-linux-arm64.rpm
+  Portable:      tar -xzf OJP-Work-2.3.0-linux-arm64.tar.gz && ./OJP-Work-2.3.0-linux-arm64/ojp-work
+
+Runtime requirements:
+  WebKitGTK 4.1 and GTK 3, libsecret-tools for Secret Service credential
+  storage (provider API keys are never stored in plaintext). Python 3.10+ with
+  sidecar/requirements.txt is optional for document generation and the
+  experimental OJP Model sidecar (MLX requires macOS Apple Silicon; Windows and
+  Linux use Ollama/LM Studio or other GGUF runners).
+
+Verification:
+  sha256sum -c SHA256SUMS
+  When signed, verify SHA256SUMS-linux.txt(.asc) and each .asc with
+  LINUX-SIGNING.md and ojp-release-signing-key.asc.
