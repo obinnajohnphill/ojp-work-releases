@@ -294,7 +294,7 @@ $workData = Join-Path $env:APPDATA 'com.ojpapps.ojpwork'
 if (Test-Path $workData) { Remove-Item -Recurse -Force $workData }
 
 Install-Nsis $workOld
-$workExe = Find-InstalledExe '*OJP Work*' 'OJP Work.exe'
+$workExe = Find-InstalledExe '*OJP Work*' 'ojp-work.exe'
 if (-not $workExe) { throw 'OJP Work 2.3.0 executable not found after install' }
 $workOldVersion = (Get-Item $workExe).VersionInfo.ProductVersion
 Log "OJP Work 2.3.0 installed at $workExe (version $workOldVersion)"
@@ -313,7 +313,7 @@ Add-Summary 'work' 'oldSettings' $oldReport.settings
 Stop-App $p 'OJP Work 2.3.0'
 
 Install-Nsis $workSetup
-$workExeNew = Find-InstalledExe '*OJP Work*' 'OJP Work.exe'
+$workExeNew = Find-InstalledExe '*OJP Work*' 'ojp-work.exe'
 if (-not $workExeNew) { throw 'OJP Work 2.4.0 executable not found after upgrade install' }
 $workNewVersion = (Get-Item $workExeNew).VersionInfo.ProductVersion
 Log "OJP Work 2.4.0 installed at $workExeNew (version $workNewVersion)"
@@ -351,7 +351,7 @@ Add-Summary 'work' 'uninstalled' $true
 # Portable launch
 $portableDir = Join-Path $Root 'work-portable'
 Expand-Archive -Path $workPortable -DestinationPath $portableDir -Force
-$portableExe = Get-ChildItem -Path $portableDir -Filter 'OJP Work.exe' -Recurse -File | Select-Object -First 1
+$portableExe = Get-ChildItem -Path $portableDir -Filter '*.exe' -Recurse -File | Where-Object { $_.Name -notmatch 'unins' } | Select-Object -First 1
 if (-not $portableExe) { throw 'Portable OJP Work executable not found in archive' }
 if (Test-Path $workData) { Remove-Item -Recurse -Force $workData }
 $p = Start-App $portableExe.FullName @{ WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--disable-gpu' }
