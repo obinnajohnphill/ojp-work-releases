@@ -1,0 +1,26 @@
+name: Windows candidate validation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  candidates:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download validation candidates
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p candidate-downloads
+          gh release download validation-candidates --repo "$GITHUB_REPOSITORY" --dir candidate-downloads --clobber
+          ls -lh candidate-downloads
+      - name: Run candidate install/launch validation
+        shell: pwsh
+        run: ./.github/scripts/windows-candidates.ps1
