@@ -1,0 +1,64 @@
+name: OJP Model 30B native Linux verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-30b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Environment
+        run: |
+          set -euo pipefail
+          uname -a
+          free -h
+          nproc
+          df -h /
+          python3 --version
+      - name: Download verified OJP Model v0.3.2-rc1 public assets
+        run: |
+          set -euo pipefail
+          mkdir -p artefacts && cd artefacts
+          base=https://github.com/obinnajohnphill/ojp-model-releases/releases/download/v0.3.2-rc1
+          curl -fL --retry 3 -sS -O "$base/ojp-model-v0.3.2-rc1-public.zip"
+          curl -fL --retry 3 -sS -O "$base/ojp-runtime-linux-x86_64.zip"
+          curl -fL --retry 3 -sS -O "$base/SHA256SUMS"
+          cat SHA256SUMS
+          sha256sum -c --ignore-missing SHA256SUMS
+          unzip -q ojp-model-v0.3.2-rc1-public.zip -d package
+          python3 package/ojp-model-v0.3.2-rc1/scripts/ojp_install.py install \
+            --runtime-archive ojp-runtime-linux-x86_64.zip \
+            --home "$HOME/.local/share/ojp-model"
+          echo "$HOME/.local/share/ojp-model/bin" >> "$GITHUB_PATH"
+      - name: Download and verify 30B IQ2_M foundation
+        run: |
+          set -euo pipefail
+          ojp-model --version
+          ojp-model doctor --json | tee /tmp/doctor.json
+          ojp-model download iq2_m --json | tee /tmp/download.json
+          ojp-model verify --model iq2_m --full-hash --json | tee /tmp/verify.json
+      - name: Native 30B inference smoke (CPU-only)
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v timeout 900 ojp-model ask "Reply with the single word: ready" \
+            --profile low-memory --backend cpu --request-timeout 600 --startup-timeout 600 --json \
+            > /tmp/answer.json 2> /tmp/answer.err || { cat /tmp/answer.json; cat /tmp/answer.err; exit 1; }
+          cat /tmp/answer.json
+          echo '--- stderr (time -v) ---'
+          cat /tmp/answer.err | tail -80
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ojp-model-30b-linux-evidence
+          path: |
+            /tmp/doctor.json
+            /tmp/download.json
+            /tmp/verify.json
+            /tmp/answer.json
+            /tmp/answer.err
+          if-no-files-found: warn
