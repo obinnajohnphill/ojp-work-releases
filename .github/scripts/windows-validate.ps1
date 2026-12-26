@@ -457,7 +457,7 @@ $platformExeNew = Find-InstalledExe '*OJP AI Platform*' 'OJP AI Platform.exe'
 if (-not $platformExeNew) { throw 'OJP AI Platform 1.2.0 executable not found after upgrade' }
 $platformVersion = (Get-Item $platformExeNew).VersionInfo.ProductVersion
 Log "OJP AI Platform 1.2.0 installed at $platformExeNew (version $platformVersion)"
-if ($platformVersion -notmatch '^1\.1\.0') { throw "Unexpected OJP AI Platform version: $platformVersion" }
+if ($platformVersion -notmatch '^1\.2\.0') { throw "Unexpected OJP AI Platform version: $platformVersion" }
 Add-Summary 'aiPlatform' 'installPath' $platformExeNew
 Add-Summary 'aiPlatform' 'version' $platformVersion
 $platformDir = Split-Path $platformExeNew -Parent
