@@ -1,0 +1,26 @@
+{
+  "product": "OJP Work",
+  "version": "2.4.0",
+  "platform": "macOS",
+  "architecture": "arm64",
+  "bundle_label": "macos-arm64",
+  "signing_status": "Developer ID signed (hardened runtime) (secure timestamp)",
+  "signing_authority": "Developer ID Application: Obinna Johnphill (PXB5V7FW3K)",
+  "notarization_status": "notarised by Apple and stapled (app and DMG)",
+  "hardened_runtime": true,
+  "built_at": "2026-12-26T20:21:33Z",
+  "licensing_service": "https://work-licensing.ojpapps.com",
+  "update_manifest": "https://ojpapps.com/ojp-work/updates/stable.json",
+  "license_public_key_id": "ojp-work-prod-1",
+  "update_public_key_embedded": true,
+  "artifacts": [
+    {
+      "file": "OJP-Work-2.4.0-macos-arm64.dmg",
+      "format": "dmg"
+    },
+    {
+      "file": "OJP-Work-2.4.0-macos-arm64.zip",
+      "format": "zip"
+    }
+  ]
+}
