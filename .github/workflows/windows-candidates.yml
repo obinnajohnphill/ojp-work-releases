@@ -11,20 +11,25 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        product: [work, ide, platform]
+        include:
+          - product: work
+            pattern: 'OJP-Work-2.4.1-windows-x64-*'
+          - product: ide
+            pattern: 'OJP-IDE-Setup-1.3.1-x64.exe'
+          - product: platform
+            pattern: 'OJP-AI-Platform-Setup-1.2.0-x64.exe'
     runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - name: Download validation candidates
-        shell: bash
+      - name: Download candidate and validation script
+        shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          mkdir -p candidate-downloads
-          gh release download validation-candidates --repo "$GITHUB_REPOSITORY" --dir candidate-downloads --clobber
-          ls -lh candidate-downloads
-      - name: Run candidate install/launch validation (${{ matrix.product }})
+          New-Item -ItemType Directory -Force -Path candidate-downloads, scripts | Out-Null
+          gh release download validation-candidates --repo "${{ github.repository }}" --pattern '${{ matrix.pattern }}' --dir candidate-downloads --clobber
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/${{ github.repository }}/main/.github/scripts/windows-candidates.ps1" -OutFile scripts/windows-candidates.ps1
+          Get-ChildItem candidate-downloads | Format-Table Name,Length
+      - name: Run candidate install/launch validation
         shell: pwsh
-        run: ./.github/scripts/windows-candidates.ps1 -Product ${{ matrix.product }}
+        run: ./scripts/windows-candidates.ps1 -Product ${{ matrix.product }}
