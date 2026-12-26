@@ -1,0 +1,22 @@
+{
+  "status": "up",
+  "mode": "ollama",
+  "model": "ojp-ai-model:0.8.0",
+  "model_name": "OJP AI Model",
+  "engine": "OJP AI Engine",
+  "runtime": "Ollama",
+  "base_model": "qwen3:8b",
+  "version": "1.2.0",
+  "uptime_s": 0,
+  "oidc": false,
+  "stripe": false,
+  "provider": "ollama",
+  "remote_ai": false,
+  "local_only": true,
+  "local_only_locked": true,
+  "deployment_mode": "STRICT_LOCAL",
+  "strict_local": true,
+  "matters": false,
+  "matters_require_scope": true,
+  "cross_matter": false
+}

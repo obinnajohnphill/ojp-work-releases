@@ -1,0 +1,16 @@
+{
+  "os": "Microsoft Windows Server 2025 Datacenter",
+  "version": "10.0.26100",
+  "build": "26100",
+  "architecture": "64-bit",
+  "memoryGB": 15.99,
+  "cpu": "AMD EPYC 7763 64-Core Processor                ",
+  "python": "Python 3.12.10",
+  "webview2": "158.0.4370.61",
+  "defender": {
+    "antivirusEnabled": true,
+    "realTimeProtectionEnabled": false,
+    "antispywareEnabled": true,
+    "signatureVersion": "1.467.189.0"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "engine": "OJP AI Engine",
+  "runtime": "Ollama",
+  "provider": "ollama",
+  "display_model": "OJP AI Model",
+  "model": "ojp-ai-model:0.8.0",
+  "model_identifier": "ojp-ai-model:0.8.0",
+  "model_selection": "ojp-auto",
+  "default_selection": "ojp-auto",
+  "auto_routing": true,
+  "routing_policy": "ojp-only",
+  "fallback_models": [
+    "ojp-ai-model:0.8.0",
+    "ojp-model:latest",
+    "ojp-vision:0.1.0"
+  ],
+  "registry_version": "2026.12.26.2",
+  "provenance": {
+    "classification": "ojp-adapted",
+    "developer": "OJP Applications Ltd",
+    "foundation": "Qwen3 8B (Qwen/Qwen3-8B)",
+    "upstreamUrl": "https://github.com/QwenLM/Qwen3",
+    "upstreamCopyright": "Copyright 2024 Alibaba Cloud",
+    "licence": "Apache-2.0",
+    "licenceFile": "models/QWEN-LICENSE-APACHE-2.0.txt",
+    "notices": "models/MODEL-LICENSING.md",
+    "adaptation": "OJP system prompt, grounded-answer configuration and pinned Ollama model release built from qwen3:8b; OJP did not train the foundation model.",
+    "productionApproved": true,
+    "experimental": false,
+    "disclosure": "OJP-adapted distribution of Qwen3 8B (Apache-2.0); not developed from scratch by OJP Applications Ltd."
+  },
+  "model_family": "OJP Model",
+  "base_model": "qwen3:8b",
+  "base_url": "http://127.0.0.1:11434",
+  "embed_model": "bge-m3",
+  "embedding_model_id": "ojp-embedding-0.1.0",
+  "embedding_provenance": {
+    "classification": "ojp-distributed-foundation",
+    "developer": "BAAI (BGE-M3) distributed in the OJP Model family by OJP Applications Ltd",
+    "foundation": "BAAI BGE-M3",
+    "upstreamUrl": "https://huggingface.co/BAAI/bge-m3",
+    "licence": "MIT",
+    "adaptation": "OJP runtime alias/registry entry around the upstream BGE-M3 model; no OJP fine-tuning claimed.",
+    "productionApproved": true,
+    "experimental": false,
+    "disclosure": "OJP-distributed foundation model (BAAI BGE-M3, MIT); not developed or trained by OJP Applications Ltd."
+  },
+  "embedding_space": "ollama:bge-m3",
+  "local_only": true,
+  "local_only_locked": true,
+  "deployment_mode": "STRICT_LOCAL",
+  "strict_local": true,
+  "external_providers_allowed": false,
+  "external_providers_enabled": false,
+  "external_provider": null,
+  "cloud_fallback_allowed": false,
+  "vision": {
+    "capability_available": true,
+    "model_id": "ojp-vision-0.1.0",
+    "display_name": "OJP Vision 0.1.0 (Qwen3-VL 2B distribution)",
+    "runtime_model": "ojp-vision:0.1.0",
+    "approved_for_deployment": true,
+    "runtime": "local OJP AI Engine (Ollama)",
+    "provenance": {
+      "classification": "ojp-distributed-foundation",
+      "developer": "Qwen (Qwen3-VL 2B) distributed in the OJP Model family by OJP Applications Ltd",
+      "foundation": "Qwen3-VL-2B-Instruct (Qwen/Qwen3-VL-2B-Instruct)",
+      "upstreamUrl": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct",
+      "ggufRepository": "unsloth/Qwen3-VL-2B-Instruct-GGUF",
+      "ggufRevision": "8dcb98e52a1d1d02dce9249e5ab15bae8121c666",
+      "licence": "Apache-2.0",
+      "licenceFile": "LICENSE-Apache-2.0.txt",
+      "adaptation": "OJP system prompt, Modelfile, Q4_K_M GGUF + F16 multimodal projector packaging, registry entry and local evaluation. OJP did not train or fine-tune the foundation model.",
+      "productionApproved": true,
+      "experimental": false,
+      "disclosure": "OJP-distributed foundation model (Qwen3-VL-2B-Instruct, Apache-2.0); not developed or trained by OJP Applications Ltd. Verified on macOS arm64 only."
+    },
+    "external_fallback_allowed": false,
+    "notes": "Inline data:image/... inputs only; requests fail safely when OJP Vision is not installed or not approved."
+  },
+  "reranker": {
+    "strategy": "ojp-embedding-lexical-v1",
+    "default_strategy": "ojp-embedding-lexical-v1",
+    "fallback_strategy": "ojp-embedding-lexical-v1",
+    "optional_reranker_enabled": false,
+    "model_id": null,
+    "runtime_model": null,
+    "external_fallback_allowed": false,
+    "notes": "Deterministic hybrid embedding+lexical reranking remains default; optional OJP Reranker requires explicit OJP_RERANK_URL and OJP_RERANK_MODEL configuration and falls back safely on error."
+  },
+  "provider_options": [
+    "ollama"
+  ],
+  "ollama": {
+    "base_url": "http://127.0.0.1:11434",
+    "model": "ojp-ai-model:0.8.0",
+    "embed_model": "bge-m3"
+  }
+}
